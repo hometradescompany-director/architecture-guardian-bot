@@ -2,22 +2,22 @@
 
 ## Done when every line is checked
 
-- [ ] Preserve Hub Architecture Creator lineage in provenance docs
-- [ ] Convert project identity to Skills Foundry (README, package name, metadata)
-- [ ] Foundry architecture + convention docs
-- [ ] Re-home and strengthen `system-architect`
-- [ ] Author the remaining 11 skills
-- [ ] Catalog sidecars for every artifact
-- [ ] Target profiles: atlas, htc-hub, harmony-hub, generic
-- [ ] `tooling/doctrine-linter`
-- [ ] `tooling/skill-exporter`
-- [ ] `tooling/validation` structural + fixture harness
-- [ ] Foundry viewer index route
-- [ ] Skill detail route
-- [ ] Run validation, linter, exporter, fixtures
-- [ ] Run production build; fix what it surfaces
-- [ ] Final architectural pressure test
-- [ ] Completion report
+- [x] Preserve Hub Architecture Creator lineage in provenance docs
+- [x] Convert project identity to Skills Foundry (README, package name, metadata)
+- [x] Foundry architecture + convention docs
+- [x] Re-home and strengthen `system-architect`
+- [x] Author the remaining 11 skills
+- [x] Catalog sidecars for every artifact
+- [x] Target profiles: atlas, htc-hub, harmony-hub, generic
+- [x] `tooling/doctrine-linter`
+- [x] `tooling/skill-exporter`
+- [x] `tooling/validation` structural + fixture harness
+- [x] Foundry viewer index route
+- [x] Skill detail route
+- [x] Run validation, linter, exporter, fixtures — 11/11 passing
+- [x] Run production build; fix what it surfaces — builds clean, viewer verified in browser
+- [x] Final architectural pressure test — see `docs/architecture/foundry-architecture.md`
+- [x] Completion report
 
 ## Deliberately not done
 
