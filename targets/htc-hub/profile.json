@@ -36,6 +36,6 @@
     "consumesFrom": "Atlas, through explicit contracts"
   },
   "optionalReferences": [
-    "system-architect/references/htc-hub-spine.md"
+    "system-architect/references/spine-placement.md"
   ]
 }
