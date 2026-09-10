@@ -36,7 +36,7 @@
     "productLayers": ["HomeFlow", "HTC Hub", "industry workflows"]
   },
   "optionalReferences": [
-    "system-architect/references/atlas-spine.md",
+    "system-architect/references/spine-placement.md",
     "module-scaffolder/references/tanstack-route-surface.md"
   ]
 }
