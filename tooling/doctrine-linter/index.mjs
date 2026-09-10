@@ -37,7 +37,7 @@ export function walk(dir, { skip = [], out = [] } = {}) {
   return out;
 }
 
-const SKIP = ['node_modules', '.git', 'dist', '.output', '.nitro', '.vinxi', 'build', '.lovable'];
+const SKIP = ['node_modules', '.git', 'dist', '.output', '.nitro', '.vinxi', 'build', '.lovable', 'fixtures', 'releases'];
 
 function read(file) {
   try {

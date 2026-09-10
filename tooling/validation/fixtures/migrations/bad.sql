@@ -1,6 +1,6 @@
 -- Fixture for .agents/skills/migration-author/scripts/check-migration.mjs
--- Expected: wrong-order, missing-grant, rls-without-policy,
--- destructive-without-recovery.
+-- Deliberately defective: order is wrong, grants are absent, RLS has no policy,
+-- and it drops a table with no stated way back.
 
 alter table public.legacy_widget enable row level security;
 
