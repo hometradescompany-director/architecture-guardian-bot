@@ -1,5 +1,7 @@
 {
-  "name": "tanstack_start_ts",
+  "name": "skills-foundry",
+  "version": "0.1.0",
+  "description": "Harvest, author, validate, version and release reusable agent skills distilled from working systems.",
   "private": true,
   "sideEffects": false,
   "type": "module",
@@ -9,7 +11,10 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "node tooling/validation/run-all.mjs",
+    "doctrine:lint": "node tooling/doctrine-linter/index.mjs .",
+    "skill:export": "node tooling/skill-exporter/index.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
