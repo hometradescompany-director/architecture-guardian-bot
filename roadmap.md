@@ -21,4 +21,4 @@
 
 ## Deliberately not done
 
-- GitHub repository creation / connection — requires explicit separate authorisation.
+- [x] GitHub repository created and pushed — `hometradescompany-director/skills-foundry` (private), commit `66f325c`, 159 files. `.agents/skills/` preserved; `.git`, `.wrangler`, `.workspace`, `.claude`, `.lovable`, secrets, and build/cache excluded.
