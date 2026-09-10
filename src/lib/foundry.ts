@@ -105,9 +105,9 @@ function nameFromPath(path: string, marker: string): string {
 
 function frontmatterDescription(md: string): string {
   const block = /^---\r?\n([\s\S]*?)\r?\n---/.exec(md);
-  if (!block) return "";
+  if (!block?.[1]) return "";
   const line = /^description:\s*(.+)$/m.exec(block[1]);
-  return line ? line[1].trim() : "";
+  return line?.[1] ? line[1].trim() : "";
 }
 
 export function stripFrontmatter(md: string): string {
@@ -152,7 +152,7 @@ export const artifacts: Artifact[] = Object.entries(catalogModules)
       document,
       description: document ? frontmatterDescription(document) : "",
       files,
-      openaiYaml: skillFiles[yamlPath] ?? null,
+      openaiYaml: yamlPath in skillFiles ? (skillFiles[yamlPath] as string) : null,
     } satisfies Artifact;
   })
   .filter((a): a is Artifact => a !== null)
