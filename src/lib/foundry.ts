@@ -129,10 +129,10 @@ export const artifacts: Artifact[] = Object.entries(catalogModules)
     const toolingDocPath = Object.keys(toolingDocs).find(
       (p) => nameFromPath(p, "tooling/") === name,
     );
-    const document = skillDocPath
-      ? skillDocs[skillDocPath]
+    const document: string | null = skillDocPath
+      ? (skillDocs[skillDocPath] ?? null)
       : toolingDocPath
-        ? toolingDocs[toolingDocPath]
+        ? (toolingDocs[toolingDocPath] ?? null)
         : null;
 
     const prefix = `../../.agents/skills/${name}/`;
