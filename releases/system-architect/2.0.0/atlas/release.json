@@ -4,7 +4,7 @@
   "target": "atlas",
   "artifactClass": "skill",
   "contentHash": "sha256:90587c41e4af2ee9c788f95a5cad2c48b8854338e41c742bd69d538acb1f9076",
-  "generatedAt": "2026-09-10T16:48:34.244Z",
+  "generatedAt": "2026-10-05T11:16:59.216Z",
   "files": [
     "SKILL.md",
     "agents/openai.yaml",
