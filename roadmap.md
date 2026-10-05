@@ -22,3 +22,9 @@
 ## Deliberately not done
 
 - [x] GitHub repository created and pushed — `hometradescompany-director/skills-foundry` (private), commit `66f325c`, 159 files. `.agents/skills/` preserved; `.git`, `.wrangler`, `.workspace`, `.claude`, `.lovable`, secrets, and build/cache excluded.
+- [x] 2026-10-05 reconciliation: pulled repo `main@055dccb` (171 repo-only files: memory-suite skills, Causality Gundam plugin, Holonata engine + 253 tests, ops docs, CI). Kept Lovable-only: newer `@lovable.dev/vite-tanstack-config`, favicon, this roadmap. Skipped `tsconfig.tsbuildinfo` (build artifact).
+
+## Open (upstream, repo-side)
+
+- [ ] 8 memory-suite skills (`atlas-*`, `semantic-gravity`) fail structural validation: missing worked example / pressure test / stop conditions sections and behaviour fixtures. Fix in the repo, not here.
+- [ ] `.workspace/skills/spatial-interface` is a platform projection with no authored counterpart — needs authoring in `.agents/skills/` or removal from Workspace Skills settings.
