@@ -76,14 +76,20 @@ const catalogModules = import.meta.glob<CatalogEntry>("../../catalog/*.json", {
   import: "default",
 });
 
-const skillDocs = import.meta.glob<string>("../../.agents/skills/*/SKILL.md", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-});
+// Private Causality Gundam skill bodies are served only through the authenticated /mcp
+// endpoint; they are excluded here so they never reach browser bundles.
+const PRIVATE_SKILL_EXCLUDES = [
+  "!../../.agents/skills/atlas-*/**",
+  "!../../.agents/skills/semantic-gravity/**",
+];
+
+const skillDocs = import.meta.glob<string>(
+  ["../../.agents/skills/*/SKILL.md", ...PRIVATE_SKILL_EXCLUDES],
+  { eager: true, query: "?raw", import: "default" },
+);
 
 const skillFiles = import.meta.glob<string>(
-  "../../.agents/skills/*/**/*.{md,yaml,mjs}",
+  ["../../.agents/skills/*/**/*.{md,yaml,mjs}", ...PRIVATE_SKILL_EXCLUDES],
   { eager: true, query: "?raw", import: "default" },
 );
 
