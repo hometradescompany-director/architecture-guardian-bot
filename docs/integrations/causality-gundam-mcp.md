@@ -64,3 +64,17 @@ Not deployed or connected yet. Connection-form values (URL, auth) will be added 
 
 - Body size: `Content-Length` is only a fast reject. The body is always read as a stream with a hard 64 KiB cap; chunked or mislabelled bodies are cancelled at the cap and answered with HTTP 413 (tests: chunked no-Content-Length, lying Content-Length).
 - Token: read per request via `process.env['CAUSALITY_GUNDAM_MCP_TOKEN']` inside the route handler (the hosting Worker runtime injects project secrets into `process.env` at request time; module-scope reads are not used). Unset or empty token => 503 fail-closed. Verified in local dev/preview only; the deployed read is unverified until the secret is provisioned and the app is published.
+
+## Token rotation (zero-downtime)
+
+The endpoint accepts two server-only secrets: `CAUSALITY_GUNDAM_MCP_TOKEN` (current) and optional `CAUSALITY_GUNDAM_MCP_TOKEN_NEXT` (rotation window). Both are read per request from the server environment, compared in constant time, and never logged, echoed, or sent to the browser. `_NEXT` alone never opens the endpoint — with no current token it still fails closed (503).
+
+1. Generate a new value offline (password manager or `openssl rand -hex 32`).
+2. Save it as `CAUSALITY_GUNDAM_MCP_TOKEN_NEXT` through the Lovable secure secret form. Old and new now both work.
+3. Update the bearer token in every client (e.g. the OpenAI connection form) and confirm they connect.
+4. Replace `CAUSALITY_GUNDAM_MCP_TOKEN` with the new value through the secure form.
+5. Delete `CAUSALITY_GUNDAM_MCP_TOKEN_NEXT`. The old token is now rejected (401).
+
+Emergency revoke: replace `CAUSALITY_GUNDAM_MCP_TOKEN` immediately and delete `_NEXT`; all old clients get 401.
+
+Limitation: the app cannot write its own secrets — values enter only via the secure form, never via chat, browser code, or a server function. This is deliberate.
