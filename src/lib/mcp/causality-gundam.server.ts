@@ -10,7 +10,7 @@ export const MAX_BODY_BYTES = 64 * 1024;
 export { SUPPORTED_PROTOCOL_VERSIONS };
 
 const NOTICE =
-  'These are methodologies for the client agent to execute. The server stores nothing and performs no memory operations; it only returns canonical skill text.';
+  'These are methodologies for the client agent to execute, not server memory operations. The server stores nothing and only returns canonical skill text.';
 const SKILL_NAMES = CAUSALITY_GUNDAM.skills.map((s) => s.name) as unknown as [string, ...string[]];
 
 export interface McpAdapterOptions {
