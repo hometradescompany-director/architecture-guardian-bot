@@ -1,0 +1,129 @@
+// Thin, stateless, read-only MCP adapter over the canonical Causality Gundam plugin.
+// Server-only: the *.server.ts suffix keeps this module and the payload out of client bundles.
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
+import { SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/sdk/types.js';
+import { z } from 'zod';
+import { CAUSALITY_GUNDAM } from './causality-gundam-payload.server';
+
+export const MAX_BODY_BYTES = 64 * 1024;
+export { SUPPORTED_PROTOCOL_VERSIONS };
+
+const NOTICE =
+  'These are methodologies for the client agent to execute. The server stores nothing and performs no memory operations; it only returns canonical skill text.';
+const SKILL_NAMES = CAUSALITY_GUNDAM.skills.map((s) => s.name) as unknown as [string, ...string[]];
+
+export interface McpAdapterOptions {
+  token: string | undefined;
+  /** Extra browser origins allowed besides same-origin. Empty by default. */
+  allowedOrigins?: readonly string[];
+}
+
+const BASE_HEADERS = { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
+
+function plain(status: number, message: string, extra: Record<string, string> = {}) {
+  return new Response(message, { status, headers: { ...BASE_HEADERS, 'content-type': 'text/plain', ...extra } });
+}
+function rpcError(status: number, code: number, message: string) {
+  return new Response(JSON.stringify({ jsonrpc: '2.0', id: null, error: { code, message } }), {
+    status,
+    headers: { ...BASE_HEADERS, 'content-type': 'application/json' },
+  });
+}
+
+async function sha256(s: string) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return new Uint8Array(d);
+}
+async function tokenMatches(given: string, expected: string) {
+  const [a, b] = await Promise.all([sha256(given), sha256(expected)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i]! ^ b[i]!;
+  return diff === 0;
+}
+
+function buildServer() {
+  const server = new McpServer(
+    { name: 'causality-gundam', version: CAUSALITY_GUNDAM.version },
+    { instructions: `Causality Gundam v${CAUSALITY_GUNDAM.version}: eight bounded Atlas skills. ${NOTICE} Use causality_gundam_list_skills, then causality_gundam_get_skill.` },
+  );
+  const ro = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+
+  server.registerTool(
+    'causality_gundam_list_skills',
+    { title: 'List Causality Gundam skills', description: 'List the eight canonical skills with source, version and sha256.', annotations: ro },
+    async () => {
+      const skills = CAUSALITY_GUNDAM.skills.map(({ name, description, source, sha256 }) => ({ name, description, source, sha256 }));
+      const structured = { plugin: CAUSALITY_GUNDAM.plugin, version: CAUSALITY_GUNDAM.version, notice: NOTICE, skills };
+      return { content: [{ type: 'text', text: JSON.stringify(structured) }], structuredContent: structured };
+    },
+  );
+
+  server.registerTool(
+    'causality_gundam_get_skill',
+    {
+      title: 'Get a Causality Gundam skill',
+      description: 'Return the canonical SKILL.md text for one allowlisted skill, with source, version and sha256.',
+      inputSchema: { skill: z.enum(SKILL_NAMES).describe('Skill name from the fixed allowlist.') },
+      annotations: ro,
+    },
+    async ({ skill }) => {
+      const s = CAUSALITY_GUNDAM.skills.find((x) => x.name === skill)!;
+      const structured = {
+        plugin: CAUSALITY_GUNDAM.plugin,
+        version: CAUSALITY_GUNDAM.version,
+        name: s.name,
+        source: s.source,
+        sha256: s.sha256,
+        notice: NOTICE,
+        text: s.text,
+      };
+      return { content: [{ type: 'text', text: s.text }], structuredContent: structured };
+    },
+  );
+  return server;
+}
+
+export async function handleCausalityGundamMcp(request: Request, opts: McpAdapterOptions): Promise<Response> {
+  if (!opts.token) return plain(503, 'MCP endpoint not configured');
+
+  const origin = request.headers.get('origin');
+  if (origin) {
+    const self = new URL(request.url).origin;
+    if (origin !== self && !(opts.allowedOrigins ?? []).includes(origin)) return plain(403, 'Origin not allowed');
+  }
+
+  const auth = request.headers.get('authorization') ?? '';
+  const m = /^Bearer\s+(.+)$/i.exec(auth);
+  if (!m || !(await tokenMatches(m[1]!.trim(), opts.token))) {
+    return plain(401, 'Unauthorized', { 'www-authenticate': 'Bearer realm="causality-gundam"' });
+  }
+
+  if (request.method !== 'POST') return plain(405, 'Method not allowed', { allow: 'POST' });
+
+  const declared = Number(request.headers.get('content-length') ?? '0');
+  if (declared > MAX_BODY_BYTES) return rpcError(413, -32600, 'Request too large');
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) return rpcError(413, -32600, 'Request too large');
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return rpcError(400, -32700, 'Parse error');
+  }
+
+  const server = buildServer();
+  const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+  await server.connect(transport);
+  try {
+    const res = await transport.handleRequest(request, { parsedBody: parsed });
+    const headers = new Headers(res.headers);
+    for (const [k, v] of Object.entries(BASE_HEADERS)) headers.set(k, v);
+    headers.delete('access-control-allow-origin');
+    return new Response(res.body, { status: res.status, headers });
+  } finally {
+    void transport.close();
+    void server.close();
+  }
+}
