@@ -28,3 +28,5 @@
 
 - [ ] 8 memory-suite skills (`atlas-*`, `semantic-gravity`) fail structural validation: missing worked example / pressure test / stop conditions sections and behaviour fixtures. Fix in the repo, not here.
 - [ ] `.workspace/skills/spatial-interface` is a platform projection with no authored counterpart — needs authoring in `.agents/skills/` or removal from Workspace Skills settings.
+- [x] 2026-10-06 Causality Gundam MCP adapter at `/mcp` (stateless, bearer-gated, read-only, 19 tests).
+- [ ] Set `CAUSALITY_GUNDAM_MCP_TOKEN` in Project Settings → Secrets (owner action), publish, verify the live endpoint, then add OpenAI connection values to `docs/integrations/causality-gundam-mcp.md`.
