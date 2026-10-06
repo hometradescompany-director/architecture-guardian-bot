@@ -17,7 +17,9 @@
     "skill:export": "bun tooling/skill-exporter/index.mjs",
     "typecheck": "tsc --noEmit",
     "check": "bun run doctrine:lint && bun run test && bun run typecheck && bun run build",
-    "ci": "bun run check"
+    "ci": "bun run check",
+    "mcp:payload": "bun tooling/mcp/generate-causality-gundam-payload.mjs",
+    "test:mcp": "bun tooling/mcp/generate-causality-gundam-payload.mjs --check && bun run build && bun test ./tooling/mcp"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

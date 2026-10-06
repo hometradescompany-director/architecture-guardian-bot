@@ -147,9 +147,15 @@ describe('client bundle', () => {
   test('no skill payload in built browser assets', () => {
     const dir = 'dist/client';
     if (!existsSync(dir)) throw new Error('run `bun run build` before this test');
-    const marker = 'Meaning has weight when evidence, identity and consequence';
+    const markers = EXPECTED.map((n) => {
+      const body = readFileSync(join(SKILLS_ROOT, n, 'SKILL.md'), 'utf8').split('---')[2]!;
+      return body.split('\n').find((l) => l.length > 60 && !l.startsWith('#'))!.slice(0, 60);
+    });
     const walk = (d: string): string[] =>
       readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
-    for (const f of walk(dir)) expect(readFileSync(f, 'utf8').includes(marker)).toBe(false);
+    for (const f of walk(dir)) {
+      const c = readFileSync(f, 'utf8');
+      for (const m of markers) expect(c.includes(m)).toBe(false);
+    }
   });
 });
