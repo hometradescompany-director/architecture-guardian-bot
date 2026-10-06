@@ -70,6 +70,26 @@ describe('transport hardening', () => {
     const r = await rpc('x'.repeat(70_000));
     expect(r.status).toBe(413);
   });
+  test('rejects chunked oversized bodies without Content-Length and stops reading', async () => {
+    let pulled = 0;
+    const chunk = new TextEncoder().encode('x'.repeat(16 * 1024));
+    const stream = new ReadableStream<Uint8Array>({
+      pull(c) {
+        pulled++;
+        if (pulled > 1000) return c.close(); // would be ~16 MiB if fully drained
+        c.enqueue(chunk);
+      },
+    });
+    const req = new Request(URL_, { method: 'POST', headers: headers(), body: stream, duplex: 'half' } as RequestInit);
+    expect(req.headers.get('content-length')).toBeNull();
+    const r = await handleCausalityGundamMcp(req, { token: TOKEN });
+    expect(r.status).toBe(413);
+    expect(pulled).toBeLessThan(10);
+  });
+  test('rejects oversized body even when Content-Length lies small', async () => {
+    const r = await rpc('x'.repeat(70_000), headers({ 'content-length': '10' }));
+    expect(r.status).toBe(413);
+  });
   test('malformed JSON yields JSON-RPC parse error', async () => {
     const r = await rpc('{not json');
     expect(r.status).toBe(400);
