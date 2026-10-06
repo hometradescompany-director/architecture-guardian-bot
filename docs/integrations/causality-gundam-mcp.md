@@ -25,6 +25,18 @@ Tools (both `readOnlyHint: true`):
 
 Every response says these are methodologies for the client to execute, not server memory operations.
 
+## Skill import (OpenAI Scan Tools)
+
+Implements the bounded static subset of draft SEP-2640 that OpenAI documents. Everything below also requires the bearer token.
+
+- `initialize` advertises `capabilities.extensions["io.modelcontextprotocol/skills"] = {}`.
+- `skills/list({})` returns **one** composite skill, `skill://causality-gundam/causality-gundam/SKILL.md` (the importer accepts at most five, so the eight members are not listed separately). Any `cursor` is rejected because there is a single page.
+- `skills/get({ uri })` returns the same entry shape for that URI only.
+- `resources/read({ uri })` matches the 10 listed URIs exactly. It returns one text item, and normalised aliases (such as `../`) are refused. The 10 URIs are the wrapper `SKILL.md`, `skills/<member>/SKILL.md` ×8 and `plugin/README.md`.
+- Digests are `sha256:<hex>` of the UTF-8 text. Frontmatter is the parsed YAML of the wrapper (`name`, `description`).
+- The wrapper source is `tooling/mcp/export-wrappers/causality-gundam/SKILL.md`. It is an export artifact only: no doctrine, no ownership, no runtime claims. The packaged members are byte-identical to `plugins/causality-gundam`.
+- Unverified: the exact response envelope of `skills/get`. The docs say "a skill object with the same complete entry shape", so the entry is returned as the result object. Confirm with a real Scan Tools run.
+
 ## Payload custody
 
 - `src/lib/mcp/causality-gundam-payload.server.ts` is a generated, server-only projection. Regenerate with `bun run mcp:payload`. Drift fails `bun run mcp:payload -- --check` and the fidelity test.
@@ -34,7 +46,7 @@ Every response says these are methodologies for the client to execute, not serve
 ## Verify
 
 ```sh
-bun run test:mcp   # payload drift check, build, 19 integration tests incl. client-bundle scan
+bun run test:mcp   # payload drift check, build, 28 integration tests incl. client-bundle scan
 ```
 
 ## Known limitations
