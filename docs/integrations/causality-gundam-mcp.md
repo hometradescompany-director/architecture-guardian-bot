@@ -59,3 +59,8 @@ bun run test:mcp   # payload drift check, build, 28 integration tests incl. clie
 ## Deployment status
 
 Not deployed or connected yet. Connection-form values (URL, auth) will be added here only after a deployed endpoint has been verified with a real token.
+
+## Request body bounds and token runtime (hardening pass)
+
+- Body size: `Content-Length` is only a fast reject. The body is always read as a stream with a hard 64 KiB cap; chunked or mislabelled bodies are cancelled at the cap and answered with HTTP 413 (tests: chunked no-Content-Length, lying Content-Length).
+- Token: read per request via `process.env['CAUSALITY_GUNDAM_MCP_TOKEN']` inside the route handler (the hosting Worker runtime injects project secrets into `process.env` at request time; module-scope reads are not used). Unset or empty token => 503 fail-closed. Verified in local dev/preview only; the deployed read is unverified until the secret is provisioned and the app is published.
