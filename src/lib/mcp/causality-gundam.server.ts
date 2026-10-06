@@ -2,7 +2,7 @@
 // Server-only: the *.server.ts suffix keeps this module and the payload out of client bundles.
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
-import { ErrorCode, McpError, SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/sdk/types.js';
+import { ErrorCode, ListResourcesRequestSchema, McpError, ReadResourceRequestSchema, SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/sdk/types.js';
 import { z, type ZodRawShape } from 'zod';
 import { CAUSALITY_GUNDAM } from './causality-gundam-payload.server';
 
@@ -101,11 +101,18 @@ function buildServer() {
   );
   // ---- io.modelcontextprotocol/skills (OpenAI Scan Tools subset of draft SEP-2640) ----
   // One composite export skill only: the importer accepts at most five unique skills.
-  for (const r of EXPORT.resources) {
-    server.registerResource(r.uri.slice(EXPORT.uri.length - 'SKILL.md'.length), r.uri, { mimeType: r.mimeType }, async () => ({
-      contents: [{ uri: r.uri, mimeType: r.mimeType, text: r.text }],
-    }));
-  }
+  // resources/read uses exact string matching against the allowlist. The SDK's default handler
+  // normalises URIs (so `a/../SKILL.md` would alias the wrapper); that alias must not resolve.
+  server.server.registerCapabilities({ resources: {} });
+  const byUri = new Map<string, (typeof EXPORT.resources)[number]>(EXPORT.resources.map((r) => [r.uri, r]));
+  server.server.setRequestHandler(ReadResourceRequestSchema, async (req) => {
+    const r = byUri.get(req.params.uri);
+    if (!r) throw new McpError(ErrorCode.InvalidParams, 'Unknown resource URI');
+    return { contents: [{ uri: r.uri, mimeType: r.mimeType, text: r.text }] };
+  });
+  server.server.setRequestHandler(ListResourcesRequestSchema, async () => ({
+    resources: EXPORT.resources.map((r) => ({ uri: r.uri, name: r.uri.slice(EXPORT.uri.length - 8), mimeType: r.mimeType })),
+  }));
   server.server.setRequestHandler(
     z.object({ method: z.literal('skills/list'), params: z.object({ cursor: z.string().optional() }).passthrough().optional() }),
     async (req) => {
