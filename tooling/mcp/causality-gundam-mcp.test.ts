@@ -159,3 +159,123 @@ describe('client bundle', () => {
     }
   });
 });
+
+// ---- OpenAI Scan Tools importer contract (io.modelcontextprotocol/skills, SEP-2640 subset) ----
+const EXPORT_URI = 'skill://causality-gundam/causality-gundam/SKILL.md';
+const WRAPPER_PATH = 'tooling/mcp/export-wrappers/causality-gundam/SKILL.md';
+const req = async (method: string, params: unknown, h = headers()) => {
+  const r = await rpc({ jsonrpc: '2.0', id: 77, method, params }, h);
+  return { status: r.status, body: r.status === 200 ? ((await r.json()) as any) : await r.text() };
+};
+const parseFm = (t: string) => (Bun as any).YAML.parse(/^---\n([\s\S]*?)\n---\n/.exec(t)![1]);
+const hex = (t: string) => createHash('sha256').update(t, 'utf8').digest('hex');
+
+describe('skills extension importer contract', () => {
+  test('initialize advertises capabilities.extensions["io.modelcontextprotocol/skills"]', async () => {
+    const { body } = await req('initialize', { protocolVersion: PROTOCOL, capabilities: {}, clientInfo: { name: 'scan', version: '0' } });
+    expect(body.result.capabilities.extensions['io.modelcontextprotocol/skills']).toEqual({});
+  });
+
+  test('skills/list({}) advertises exactly one composite skill within the five-skill limit', async () => {
+    const { body } = await req('skills/list', {});
+    const list = body.result.skills;
+    expect(list).toHaveLength(1);
+    expect(list[0].uri).toBe(EXPORT_URI);
+    expect(list[0].frontmatter.name).toBe('causality-gundam');
+    for (const n of EXPECTED) expect(list.some((s: any) => s.frontmatter.name === n)).toBe(false);
+  });
+
+  test('frontmatter exactly equals the parsed SKILL.md frontmatter (catalog, get, and fetched)', async () => {
+    const entry = (await req('skills/list', {})).body.result.skills[0];
+    const got = (await req('skills/get', { uri: EXPORT_URI })).body.result;
+    const skill = got.skill ?? got;
+    expect(skill).toEqual(entry);
+    const fetched = (await req('resources/read', { uri: EXPORT_URI })).body.result.contents[0].text;
+    expect(parseFm(fetched)).toEqual(entry.frontmatter);
+    expect(fetched).toBe(readFileSync(WRAPPER_PATH, 'utf8'));
+  });
+
+  test('every listed resource is readable, single-item, uri-matched and digest-verified', async () => {
+    const entry = (await req('skills/list', {})).body.result.skills[0];
+    let total = 0;
+    expect(entry.resources.length).toBeLessThanOrEqual(100);
+    for (const r of entry.resources) {
+      expect(r.digest).toMatch(/^sha256:[0-9a-f]{64}$/);
+      const { status, body } = await req('resources/read', { uri: r.uri });
+      expect(status).toBe(200);
+      expect(body.result.contents).toHaveLength(1);
+      const c = body.result.contents[0];
+      expect(c.uri).toBe(r.uri);
+      expect(`sha256:${hex(c.text)}`).toBe(r.digest);
+      const bytes = Buffer.byteLength(c.text, 'utf8');
+      expect(bytes).toBeLessThanOrEqual(r.uri === EXPORT_URI ? 256 * 1024 : 1024 * 1024);
+      total += bytes;
+    }
+    expect(total).toBeLessThanOrEqual(5 * 1024 * 1024);
+    expect(total).toBeLessThan(8 * 1024 * 1024);
+  });
+
+  test('resource paths are safe, unique and normalization-stable', async () => {
+    const uris: string[] = (await req('skills/list', {})).body.result.skills[0].resources.map((r: any) => r.uri);
+    expect(new Set(uris).size).toBe(uris.length);
+    expect(new Set(uris.map((u) => u.normalize('NFC').toLowerCase())).size).toBe(uris.length);
+    for (const u of uris) {
+      expect(u.startsWith('skill://causality-gundam/causality-gundam/')).toBe(true);
+      const rel = u.slice('skill://causality-gundam/causality-gundam/'.length);
+      for (const seg of rel.split('/')) expect(seg === '' || seg === '.' || seg === '..' || seg.startsWith('.')).toBe(false);
+    }
+  });
+
+  test('packaged skills are byte-identical to the canonical plugin and all eight are included', async () => {
+    const entry = (await req('skills/list', {})).body.result.skills[0];
+    for (const n of EXPECTED) {
+      const uri = `skill://causality-gundam/causality-gundam/skills/${n}/SKILL.md`;
+      const r = entry.resources.find((x: any) => x.uri === uri);
+      expect(r).toBeDefined();
+      const c = (await req('resources/read', { uri })).body.result.contents[0];
+      expect(c.text).toBe(readFileSync(join(SKILLS_ROOT, n, 'SKILL.md'), 'utf8'));
+    }
+    // every file in every canonical packaged skill directory is listed
+    const walk = (d: string): string[] =>
+      readdirSync(d).flatMap((x) => (statSync(join(d, x)).isDirectory() ? walk(join(d, x)) : [join(d, x)]));
+    for (const f of walk(SKILLS_ROOT)) {
+      const uri = `skill://causality-gundam/causality-gundam/skills/${f.slice(SKILLS_ROOT.length + 1)}`;
+      expect(entry.resources.some((x: any) => x.uri === uri)).toBe(true);
+    }
+  });
+
+  test('wrapper SKILL.md references all eight skills and every supporting file', async () => {
+    const wrapper = readFileSync(WRAPPER_PATH, 'utf8');
+    const entry = (await req('skills/list', {})).body.result.skills[0];
+    for (const r of entry.resources) {
+      if (r.uri === EXPORT_URI) continue;
+      expect(wrapper).toContain(r.uri.slice('skill://causality-gundam/causality-gundam/'.length));
+    }
+    for (const n of EXPECTED) expect(wrapper).toContain(`skills/${n}/SKILL.md`);
+  });
+
+  test('skills/get and resources/read reject non-allowlisted URIs', async () => {
+    for (const uri of [
+      'skill://causality-gundam/causality-gundam/../../.env',
+      'skill://causality-gundam/causality-gundam/skills/atlas-continuity/../../SKILL.md',
+      'skill://causality-gundam/atlas-continuity/SKILL.md',
+      'file:///etc/passwd',
+    ]) {
+      const g = await req('skills/get', { uri });
+      expect(g.body.error).toBeDefined();
+      const r = await req('resources/read', { uri });
+      expect(r.body.error).toBeDefined();
+    }
+    const bad = await req('skills/list', { cursor: 'bogus' });
+    expect(bad.body.error).toBeDefined();
+  });
+
+  test('auth applies to skills/list, skills/get and resources/read', async () => {
+    const noAuth = headers();
+    delete (noAuth as any).authorization;
+    for (const [m, p] of [['skills/list', {}], ['skills/get', { uri: EXPORT_URI }], ['resources/read', { uri: EXPORT_URI }]] as const) {
+      expect((await req(m, p, noAuth)).status).toBe(401);
+      expect((await req(m, p, headers({ authorization: 'Bearer wrong' }))).status).toBe(401);
+    }
+  });
+});

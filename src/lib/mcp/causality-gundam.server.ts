@@ -2,7 +2,7 @@
 // Server-only: the *.server.ts suffix keeps this module and the payload out of client bundles.
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
-import { SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/sdk/types.js';
+import { ErrorCode, ListResourcesRequestSchema, McpError, ReadResourceRequestSchema, SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/sdk/types.js';
 import { z, type ZodRawShape } from 'zod';
 import { CAUSALITY_GUNDAM } from './causality-gundam-payload.server';
 
@@ -11,6 +11,13 @@ export { SUPPORTED_PROTOCOL_VERSIONS };
 
 const NOTICE =
   'These are methodologies for the client agent to execute, not server memory operations. The server stores nothing and only returns canonical skill text.';
+export const SKILLS_EXTENSION = 'io.modelcontextprotocol/skills';
+const EXPORT = CAUSALITY_GUNDAM.exportSkill;
+const exportEntry = () => ({
+  uri: EXPORT.uri,
+  frontmatter: { ...EXPORT.frontmatter },
+  resources: EXPORT.resources.map(({ uri, digest }) => ({ uri, digest })),
+});
 const SKILL_NAMES = CAUSALITY_GUNDAM.skills.map((s) => s.name) as unknown as [string, ...string[]];
 
 export interface McpAdapterOptions {
@@ -45,7 +52,9 @@ async function tokenMatches(given: string, expected: string) {
 function buildServer() {
   const server = new McpServer(
     { name: 'causality-gundam', version: CAUSALITY_GUNDAM.version },
-    { instructions: `Causality Gundam v${CAUSALITY_GUNDAM.version}: eight bounded Atlas skills. ${NOTICE} Use causality_gundam_list_skills, then causality_gundam_get_skill.` },
+    {
+      capabilities: { extensions: { [SKILLS_EXTENSION]: {} } },
+      instructions: `Causality Gundam v${CAUSALITY_GUNDAM.version}: eight bounded Atlas skills. ${NOTICE} Use causality_gundam_list_skills, then causality_gundam_get_skill.` },
   );
   // registerTool's generic config type triggers TS2589 with zod v3; register through a narrowed
   // signature. Input is still validated at runtime by the SDK against the zod shape.
@@ -88,6 +97,39 @@ function buildServer() {
         text: s.text,
       };
       return { content: [{ type: 'text' as const, text: s.text }], structuredContent: structured };
+    },
+  );
+  // ---- io.modelcontextprotocol/skills (OpenAI Scan Tools subset of draft SEP-2640) ----
+  // One composite export skill only: the importer accepts at most five unique skills.
+  // resources/read uses exact string matching against the allowlist. The SDK's default handler
+  // normalises URIs (so `a/../SKILL.md` would alias the wrapper); that alias must not resolve.
+  server.server.registerCapabilities({ resources: {} });
+  const byUri = new Map<string, (typeof EXPORT.resources)[number]>(EXPORT.resources.map((r) => [r.uri, r]));
+  server.server.setRequestHandler(ReadResourceRequestSchema, async (req) => {
+    const r = byUri.get(req.params.uri);
+    if (!r) throw new McpError(ErrorCode.InvalidParams, 'Unknown resource URI');
+    return { contents: [{ uri: r.uri, mimeType: r.mimeType, text: r.text }] };
+  });
+  server.server.setRequestHandler(ListResourcesRequestSchema, async () => ({
+    resources: EXPORT.resources.map((r) => ({ uri: r.uri, name: r.uri.slice(EXPORT.uri.length - 8), mimeType: r.mimeType })),
+  }));
+  // Same TS2589 workaround as `register`: narrow the generic signature; zod still validates at runtime.
+  const setHandler = server.server.setRequestHandler.bind(server.server) as unknown as <P>(
+    schema: unknown,
+    handler: (req: { params: P }) => Promise<Record<string, unknown>>,
+  ) => void;
+  setHandler<{ cursor?: string } | undefined>(
+    z.object({ method: z.literal('skills/list'), params: z.object({ cursor: z.string().optional() }).passthrough().optional() }),
+    async (req) => {
+      if (req.params?.cursor !== undefined) throw new McpError(ErrorCode.InvalidParams, 'Unknown cursor');
+      return { skills: [exportEntry()] };
+    },
+  );
+  setHandler<{ uri: string }>(
+    z.object({ method: z.literal('skills/get'), params: z.object({ uri: z.string().max(512) }).passthrough() }),
+    async (req) => {
+      if (req.params.uri !== EXPORT.uri) throw new McpError(ErrorCode.InvalidParams, 'Unknown skill URI');
+      return exportEntry();
     },
   );
   return server;
