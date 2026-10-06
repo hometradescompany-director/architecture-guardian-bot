@@ -47,28 +47,35 @@ function buildServer() {
     { name: 'causality-gundam', version: CAUSALITY_GUNDAM.version },
     { instructions: `Causality Gundam v${CAUSALITY_GUNDAM.version}: eight bounded Atlas skills. ${NOTICE} Use causality_gundam_list_skills, then causality_gundam_get_skill.` },
   );
+  // registerTool's generic config type triggers TS2589 with zod v3; register through a narrowed
+  // signature. Input is still validated at runtime by the SDK against the zod shape.
+  type ToolResult = { content: { type: 'text'; text: string }[]; structuredContent?: Record<string, unknown>; isError?: boolean };
+  const register = server.registerTool.bind(server) as unknown as (
+    name: string,
+    config: { title: string; description: string; inputSchema?: ZodRawShape; annotations: Record<string, boolean> },
+    cb: (args: Record<string, unknown>) => Promise<ToolResult>,
+  ) => void;
   const ro = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
-  server.registerTool(
+  register(
     'causality_gundam_list_skills',
     { title: 'List Causality Gundam skills', description: 'List the eight canonical skills with source, version and sha256.', annotations: ro },
     async () => {
       const skills = CAUSALITY_GUNDAM.skills.map(({ name, description, source, sha256 }) => ({ name, description, source, sha256 }));
       const structured = { plugin: CAUSALITY_GUNDAM.plugin, version: CAUSALITY_GUNDAM.version, notice: NOTICE, skills };
-      return { content: [{ type: 'text', text: JSON.stringify(structured) }], structuredContent: structured };
+      return { content: [{ type: 'text' as const, text: JSON.stringify(structured) }], structuredContent: structured };
     },
   );
 
-  server.registerTool(
+  register(
     'causality_gundam_get_skill',
     {
       title: 'Get a Causality Gundam skill',
       description: 'Return the canonical SKILL.md text for one allowlisted skill, with source, version and sha256.',
-      // Widened to ZodRawShape to avoid TS2589 deep instantiation; the enum still validates at runtime.
-      inputSchema: { skill: z.enum(SKILL_NAMES).describe('Skill name from the fixed allowlist.') } as ZodRawShape,
+      inputSchema: { skill: z.enum(SKILL_NAMES).describe('Skill name from the fixed allowlist.') },
       annotations: ro,
     },
-    async (args: { [k: string]: unknown }) => {
+    async (args) => {
       const s = CAUSALITY_GUNDAM.skills.find((x) => x.name === args['skill']);
       if (!s) return { isError: true, content: [{ type: 'text' as const, text: 'Unknown skill' }] };
       const structured = {
@@ -80,7 +87,7 @@ function buildServer() {
         notice: NOTICE,
         text: s.text,
       };
-      return { content: [{ type: 'text', text: s.text }], structuredContent: structured };
+      return { content: [{ type: 'text' as const, text: s.text }], structuredContent: structured };
     },
   );
   return server;
