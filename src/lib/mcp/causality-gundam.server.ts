@@ -113,14 +113,19 @@ function buildServer() {
   server.server.setRequestHandler(ListResourcesRequestSchema, async () => ({
     resources: EXPORT.resources.map((r) => ({ uri: r.uri, name: r.uri.slice(EXPORT.uri.length - 8), mimeType: r.mimeType })),
   }));
-  server.server.setRequestHandler(
+  // Same TS2589 workaround as `register`: narrow the generic signature; zod still validates at runtime.
+  const setHandler = server.server.setRequestHandler.bind(server.server) as unknown as <P>(
+    schema: unknown,
+    handler: (req: { params: P }) => Promise<Record<string, unknown>>,
+  ) => void;
+  setHandler<{ cursor?: string } | undefined>(
     z.object({ method: z.literal('skills/list'), params: z.object({ cursor: z.string().optional() }).passthrough().optional() }),
     async (req) => {
       if (req.params?.cursor !== undefined) throw new McpError(ErrorCode.InvalidParams, 'Unknown cursor');
       return { skills: [exportEntry()] };
     },
   );
-  server.server.setRequestHandler(
+  setHandler<{ uri: string }>(
     z.object({ method: z.literal('skills/get'), params: z.object({ uri: z.string().max(512) }).passthrough() }),
     async (req) => {
       if (req.params.uri !== EXPORT.uri) throw new McpError(ErrorCode.InvalidParams, 'Unknown skill URI');
