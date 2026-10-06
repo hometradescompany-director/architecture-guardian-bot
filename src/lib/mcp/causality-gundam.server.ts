@@ -2,7 +2,7 @@
 // Server-only: the *.server.ts suffix keeps this module and the payload out of client bundles.
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
-import { SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/sdk/types.js';
+import { ErrorCode, McpError, SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/sdk/types.js';
 import { z, type ZodRawShape } from 'zod';
 import { CAUSALITY_GUNDAM } from './causality-gundam-payload.server';
 
@@ -11,6 +11,13 @@ export { SUPPORTED_PROTOCOL_VERSIONS };
 
 const NOTICE =
   'These are methodologies for the client agent to execute, not server memory operations. The server stores nothing and only returns canonical skill text.';
+export const SKILLS_EXTENSION = 'io.modelcontextprotocol/skills';
+const EXPORT = CAUSALITY_GUNDAM.exportSkill;
+const exportEntry = () => ({
+  uri: EXPORT.uri,
+  frontmatter: { ...EXPORT.frontmatter },
+  resources: EXPORT.resources.map(({ uri, digest }) => ({ uri, digest })),
+});
 const SKILL_NAMES = CAUSALITY_GUNDAM.skills.map((s) => s.name) as unknown as [string, ...string[]];
 
 export interface McpAdapterOptions {
@@ -45,7 +52,9 @@ async function tokenMatches(given: string, expected: string) {
 function buildServer() {
   const server = new McpServer(
     { name: 'causality-gundam', version: CAUSALITY_GUNDAM.version },
-    { instructions: `Causality Gundam v${CAUSALITY_GUNDAM.version}: eight bounded Atlas skills. ${NOTICE} Use causality_gundam_list_skills, then causality_gundam_get_skill.` },
+    {
+      capabilities: { extensions: { [SKILLS_EXTENSION]: {} } },
+      instructions: `Causality Gundam v${CAUSALITY_GUNDAM.version}: eight bounded Atlas skills. ${NOTICE} Use causality_gundam_list_skills, then causality_gundam_get_skill.` },
   );
   // registerTool's generic config type triggers TS2589 with zod v3; register through a narrowed
   // signature. Input is still validated at runtime by the SDK against the zod shape.
@@ -88,6 +97,27 @@ function buildServer() {
         text: s.text,
       };
       return { content: [{ type: 'text' as const, text: s.text }], structuredContent: structured };
+    },
+  );
+  // ---- io.modelcontextprotocol/skills (OpenAI Scan Tools subset of draft SEP-2640) ----
+  // One composite export skill only: the importer accepts at most five unique skills.
+  for (const r of EXPORT.resources) {
+    server.registerResource(r.uri.slice(EXPORT.uri.length - 'SKILL.md'.length), r.uri, { mimeType: r.mimeType }, async () => ({
+      contents: [{ uri: r.uri, mimeType: r.mimeType, text: r.text }],
+    }));
+  }
+  server.server.setRequestHandler(
+    z.object({ method: z.literal('skills/list'), params: z.object({ cursor: z.string().optional() }).passthrough().optional() }),
+    async (req) => {
+      if (req.params?.cursor !== undefined) throw new McpError(ErrorCode.InvalidParams, 'Unknown cursor');
+      return { skills: [exportEntry()] };
+    },
+  );
+  server.server.setRequestHandler(
+    z.object({ method: z.literal('skills/get'), params: z.object({ uri: z.string().max(512) }).passthrough() }),
+    async (req) => {
+      if (req.params.uri !== EXPORT.uri) throw new McpError(ErrorCode.InvalidParams, 'Unknown skill URI');
+      return exportEntry();
     },
   );
   return server;

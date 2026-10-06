@@ -48,7 +48,7 @@ for (const name of names) {
 resourceFiles.push({ rel: 'plugin/README.md', source: `${ROOT}/README.md` });
 
 const resources = resourceFiles.map(({ rel, source }) => {
-  if (!/^[a-z0-9][a-z0-9._/-]*$/.test(rel) || rel.split('/').some((s) => s === '' || s === '.' || s === '..' || s.startsWith('.'))) {
+  if (!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(rel) || rel.split('/').some((s) => s === '' || s === '.' || s === '..' || s.startsWith('.'))) {
     throw new Error(`unsafe resource path ${rel}`);
   }
   const text = readFileSync(source, 'utf8');
