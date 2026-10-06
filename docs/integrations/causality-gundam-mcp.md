@@ -94,3 +94,5 @@ The endpoint accepts two server-only secrets: `CAUSALITY_GUNDAM_MCP_TOKEN` (curr
 Emergency revoke: replace `CAUSALITY_GUNDAM_MCP_TOKEN` immediately and delete `_NEXT`; all old clients get 401.
 
 Limitation: the app cannot write its own secrets — values enter only via the secure form, never via chat, browser code, or a server function. This is deliberate.
+
+Note: `src/routes/__root.tsx` types its error page with the router's `ErrorComponentProps`. The build did not need this, but the TypeScript check (`bunx tsgo --noEmit -p .`) failed without it after the dependency security update.
