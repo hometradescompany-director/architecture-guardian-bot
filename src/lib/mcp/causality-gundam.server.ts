@@ -154,8 +154,10 @@ export async function handleCausalityGundamMcp(request: Request, opts: McpAdapte
 
   const declared = Number(request.headers.get('content-length') ?? '0');
   if (declared > MAX_BODY_BYTES) return rpcError(413, -32600, 'Request too large');
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) return rpcError(413, -32600, 'Request too large');
+  // Never trust Content-Length: read the stream with a hard byte cap so chunked or
+  // mislabelled bodies cannot force an unbounded allocation.
+  const raw = await readBounded(request, MAX_BODY_BYTES);
+  if (raw === null) return rpcError(413, -32600, 'Request too large');
 
   let parsed: unknown;
   try {
@@ -177,4 +179,29 @@ export async function handleCausalityGundamMcp(request: Request, opts: McpAdapte
     void transport.close();
     void server.close();
   }
+}
+
+/** Reads a request body up to `limit` bytes; returns null (and cancels the stream) if exceeded. */
+async function readBounded(request: Request, limit: number): Promise<string | null> {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const buf = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) {
+    buf.set(c, off);
+    off += c.byteLength;
+  }
+  return new TextDecoder().decode(buf);
 }
