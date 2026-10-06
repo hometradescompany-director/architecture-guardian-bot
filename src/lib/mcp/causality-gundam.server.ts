@@ -3,7 +3,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/sdk/types.js';
-import { z } from 'zod';
+import { z, type ZodRawShape } from 'zod';
 import { CAUSALITY_GUNDAM } from './causality-gundam-payload.server';
 
 export const MAX_BODY_BYTES = 64 * 1024;
@@ -64,11 +64,13 @@ function buildServer() {
     {
       title: 'Get a Causality Gundam skill',
       description: 'Return the canonical SKILL.md text for one allowlisted skill, with source, version and sha256.',
-      inputSchema: { skill: z.enum(SKILL_NAMES).describe('Skill name from the fixed allowlist.') },
+      // Widened to ZodRawShape to avoid TS2589 deep instantiation; the enum still validates at runtime.
+      inputSchema: { skill: z.enum(SKILL_NAMES).describe('Skill name from the fixed allowlist.') } as ZodRawShape,
       annotations: ro,
     },
-    async ({ skill }) => {
-      const s = CAUSALITY_GUNDAM.skills.find((x) => x.name === skill)!;
+    async (args: { [k: string]: unknown }) => {
+      const s = CAUSALITY_GUNDAM.skills.find((x) => x.name === args['skill']);
+      if (!s) return { isError: true, content: [{ type: 'text' as const, text: 'Unknown skill' }] };
       const structured = {
         plugin: CAUSALITY_GUNDAM.plugin,
         version: CAUSALITY_GUNDAM.version,
@@ -114,7 +116,7 @@ export async function handleCausalityGundamMcp(request: Request, opts: McpAdapte
   }
 
   const server = buildServer();
-  const transport = new WebStandardStreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+  const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true }) // no sessionIdGenerator => stateless;
   await server.connect(transport);
   try {
     const res = await transport.handleRequest(request, { parsedBody: parsed });
