@@ -60,4 +60,4 @@ Missing information is typed, never blank or invented: `unknown`, `not_searched`
 
 ## Repository status
 
-Repo-ready, not yet connected to GitHub. That step is deliberately left to the owner; see `roadmap.md`.
+A private GitHub repository exists at `hometradescompany-director/skills-foundry`, created and updated through the GitHub connector (REST pushes on feature branches and pull requests). This Lovable project is **not** git-synced to that repository — the two are reconciled manually, so either side can hold work the other lacks. See `roadmap.md` for the reconciliation history.

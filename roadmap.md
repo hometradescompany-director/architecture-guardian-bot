@@ -29,4 +29,4 @@
 - [ ] 8 memory-suite skills (`atlas-*`, `semantic-gravity`) fail structural validation: missing worked example / pressure test / stop conditions sections and behaviour fixtures. Fix in the repo, not here.
 - [ ] `.workspace/skills/spatial-interface` is a platform projection with no authored counterpart — needs authoring in `.agents/skills/` or removal from Workspace Skills settings.
 - [x] 2026-10-06 Causality Gundam MCP adapter at `/mcp` (stateless, bearer-gated, read-only, 19 tests).
-- [ ] Set `CAUSALITY_GUNDAM_MCP_TOKEN` in Project Settings → Secrets (owner action), publish, verify the live endpoint, then add OpenAI connection values to `docs/integrations/causality-gundam-mcp.md`.
+- [x] `CAUSALITY_GUNDAM_MCP_TOKEN` provisioned as a server-only secret; app published; live `/mcp` endpoint verified 2026-10-06 with the official MCP SDK client (auth, tools, skills extension, resources, digests). Connection values recorded in `docs/integrations/causality-gundam-mcp.md`. Remaining: the OpenAI account connection and Scan Tools import itself (owner action, not performable from here).
