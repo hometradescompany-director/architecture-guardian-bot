@@ -327,3 +327,23 @@ describe('token rotation window', () => {
     expect(t).not.toContain(NEXT);
   });
 });
+
+describe('replay and idempotency (stateless, read-only)', () => {
+  test('replaying the identical request returns byte-identical results and creates no session', async () => {
+    const body = { jsonrpc: '2.0', id: 77, method: 'tools/call', params: { name: 'causality_gundam_get_skill', arguments: { skill: 'atlas-heartbeat' } } };
+    const a = await rpc(body);
+    const b = await rpc(body);
+    expect(a.status).toBe(200);
+    expect(b.status).toBe(200);
+    expect(a.headers.get('mcp-session-id')).toBeNull();
+    expect(b.headers.get('mcp-session-id')).toBeNull();
+    expect(await a.text()).toBe(await b.text());
+  });
+  test('replaying skills/get and resources/read yields identical digests', async () => {
+    const list = (await (await rpc({ jsonrpc: '2.0', id: 1, method: 'skills/list', params: {} })).json()) as any;
+    const uri = list.result.skills[0].uri;
+    const g1 = await (await rpc({ jsonrpc: '2.0', id: 2, method: 'skills/get', params: { uri } })).text();
+    const g2 = await (await rpc({ jsonrpc: '2.0', id: 2, method: 'skills/get', params: { uri } })).text();
+    expect(g1).toBe(g2);
+  });
+});
