@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { collectionBySlug, BYO_MODEL_NOTE } from "@/lib/commerce";
 import { artifactByName, releasesFor } from "@/lib/foundry";
-import { Eyebrow, SiteFooter, Tag } from "@/components/site/bits";
+import { Eyebrow, SiteFooter, Tag, EvaluationKitDownload } from "@/components/site/bits";
 
 export const Route = createFileRoute("/collections/$slug")({
   loader: ({ params }) => {
@@ -64,6 +64,10 @@ function CollectionDetail() {
             <p className="mt-2 text-muted-foreground">{c.rightsNote}</p>
           </div>
         </div>
+
+        {c.slug === "architecture-guardian" && (
+          <div className="mt-4"><EvaluationKitDownload /></div>
+        )}
 
         {c.planned && (
           <div className="mt-4 rounded-xl border border-dashed border-border p-5 text-sm">

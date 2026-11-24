@@ -36,4 +36,6 @@
 
 ## Commercial surface (2026-11-24)
 - [x] Landing, /catalog search, collections, proposed pricing, connect, account access state (receipt: `docs/provenance/receipts/2026-11-24-commercial-surface-launch-readiness.md`).
+- [x] Free System Architect evaluation kit, public-doc allowlist, premium roadmap correction (receipt: `docs/provenance/receipts/2026-11-24-evaluation-kit-and-public-boundary.md`).
+- [ ] Paid launch: checkout, entitlements, per-customer delivery, one-off price — blocked on owner choosing a payment provider and terms.
 - [ ] Paid launch — blocked: billing provider, entitlement record, download/delivery service, owner rights review, one-off price, source-restoration PR #1 resolution.

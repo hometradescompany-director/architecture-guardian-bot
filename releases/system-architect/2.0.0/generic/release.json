@@ -1,0 +1,49 @@
+{
+  "name": "system-architect",
+  "version": "2.0.0",
+  "target": "generic",
+  "artifactClass": "skill",
+  "contentHash": "sha256:90587c41e4af2ee9c788f95a5cad2c48b8854338e41c742bd69d538acb1f9076",
+  "generatedAt": "2026-11-24T10:53:10.146Z",
+  "files": [
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/spine-placement.md"
+  ],
+  "sourceProvenance": {
+    "project": "Atlas Project",
+    "projectId": "d387b620-9214-499c-9e87-1890a12131ad",
+    "snapshotOrCommit": "02260d7e",
+    "paths": [
+      ".agents/skills/system-architect/SKILL.md",
+      "src/modules/ARCHITECTURE.md",
+      "src/skills/__tests__/system-architect-skill.test.ts"
+    ],
+    "harvestedAt": "2026-09-10",
+    "evidenceStatus": "known"
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "known",
+      "name": "system-architect",
+      "location": "Hub Architecture Creator, pre-Foundry",
+      "note": "Authored in this project before its transformation into Skills Foundry. Original authorship date unknown."
+    },
+    "supersedes": [
+      "system-architect@1.x (Hub Architecture Creator)"
+    ],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "dependencies": [],
+  "targetProfile": {
+    "id": "generic",
+    "activationRules": [
+      "Skills must not assume a spine, registry model or event stream exists.",
+      "Skills must state their assumptions before applying project-specific rules.",
+      "Where a skill needs a fact this profile marks unknown, ask rather than assume."
+    ]
+  },
+  "notice": "Generated release. Derived procedure, not governing truth for the source system. Do not edit; author in .agents/skills and export again."
+}

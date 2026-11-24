@@ -1,3 +1,4 @@
+import { EVALUATION_KIT } from "@/lib/commerce";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -59,5 +60,24 @@ export function SiteFooter() {
         </nav>
       </div>
     </footer>
+  );
+}
+
+export function EvaluationKitDownload({ compact = false }: { compact?: boolean }) {
+  const kit = EVALUATION_KIT;
+  return (
+    <div className={compact ? "" : "rounded-xl border border-primary bg-card p-5"}>
+      <a
+        href={kit.url}
+        download={kit.filename}
+        className="inline-block rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+      >
+        Download free evaluation kit
+      </a>
+      <p className="mt-2 text-xs text-muted-foreground">
+        {kit.displayName} {kit.version} · {kit.scope} Includes SKILL.md, references, release record and install guide.
+      </p>
+      {!compact && <p className="mt-1 break-all font-mono text-[11px] text-muted-foreground">{kit.contentHash}</p>}
+    </div>
   );
 }

@@ -1,3 +1,4 @@
+import { normalizeDependencies } from "@/lib/dependencies";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Markdown } from "@/components/Markdown";
 import { artifactByName, describeMaybe, stripFrontmatter, targets } from "@/lib/foundry";
@@ -168,10 +169,11 @@ function ArtifactDetail() {
               value={
                 entry.dependencies.length ? (
                   <ul className="space-y-1">
-                    {entry.dependencies.map((d) => (
-                      <li key={d.name}>
-                        <span className="text-foreground">{d.name}</span> — {d.standing}
+                    {normalizeDependencies(entry.dependencies).map((d, i) => (
+                      <li key={`${d.name}-${i}`}>
+                        <span className="text-foreground">{d.name}</span> — {d.kind} · standing {d.standing}
                         {d.note ? ` · ${d.note}` : ""}
+                        {d.shape === "string" ? " (listed as a bare name; kind and standing not recorded)" : ""}
                       </li>
                     ))}
                   </ul>

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { artifacts, artifactByName } from "@/lib/foundry";
 import { COLLECTIONS } from "@/lib/commerce";
-import { Eyebrow, SiteFooter, Tag } from "@/components/site/bits";
+import { EvaluationKitDownload, Eyebrow, SiteFooter, Tag } from "@/components/site/bits";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,7 +41,7 @@ const OUTCOMES = [
 
 function Landing() {
   const publicSkills = artifacts.filter((a) => a.document !== null || a.entry.artifactClass === "tooling");
-  const tested = artifacts.filter((a) => a.entry.lifecycleStatus !== "draft").length;
+  const tested = artifacts.filter((a) => a.entry.lifecycleStatus === "tested" || a.entry.lifecycleStatus === "released").length;
   return (
     <main className="bg-background">
       <section className="border-b border-border">
@@ -66,6 +66,7 @@ function Landing() {
                 Connect →
               </Link>
             </div>
+            <div className="mt-8"><EvaluationKitDownload compact /></div>
           </div>
           <dl className="grid grid-cols-2 gap-px self-end overflow-hidden rounded-xl border border-border bg-border font-mono text-xs">
             {[
@@ -134,6 +135,7 @@ function Landing() {
           <div className="rounded-xl border border-border p-5">
             <h2 className="font-semibold text-foreground">Available now</h2>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
+              <li>Free System Architect evaluation kit (download)</li>
               <li>Free browsing of the public catalog, provenance and test records</li>
               <li>Free account sign-in</li>
               <li>A private, key-protected read-only connection for the Causality Gundam methods (invited users)</li>
@@ -142,11 +144,11 @@ function Landing() {
           <div className="rounded-xl border border-border p-5">
             <h2 className="font-semibold text-foreground">Not yet available</h2>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
-              <li>Paid plans and collection purchases (proposed pricing only)</li>
-              <li>Downloads and per-account delivery</li>
+              <li>Paid plans and collection purchases — coming, with provisional AUD prices</li>
+              <li>Causality Gundam premium suite — planned for licensed customers</li>
               <li>Automatic pull-request review — planned, not built</li>
             </ul>
-            <Link to="/pricing" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">See proposed pricing →</Link>
+            <Link to="/pricing" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">See pricing →</Link>
           </div>
         </div>
       </section>
