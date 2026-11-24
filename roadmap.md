@@ -30,3 +30,6 @@
 - [ ] `.workspace/skills/spatial-interface` is a workspace-managed activation with no authored source anywhere in the repo (`searched_no_match`) — blocked on owner supplying the original source or deactivating it in Settings > Skills (same receipt).
 - [x] 2026-10-06 Causality Gundam MCP adapter at `/mcp` (stateless, bearer-gated, read-only, 19 tests).
 - [x] `CAUSALITY_GUNDAM_MCP_TOKEN` provisioned as a server-only secret; app published; live `/mcp` endpoint verified 2026-10-06 with the official MCP SDK client (auth, tools, skills extension, resources, digests). Connection values recorded in `docs/integrations/causality-gundam-mcp.md`. Remaining: the OpenAI account connection and Scan Tools import itself (owner action, not performable from here).
+
+## Shared user profiles across Atlas projects
+- [ ] Shared profiles (display name, avatar) across Atlas projects — blocked: needs a decided owning project/backend and a contract; Skills Foundry must not keep a duplicate profile copy.
