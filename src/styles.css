@@ -59,6 +59,10 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-google: var(--google);
+  --color-google-foreground: var(--google-foreground);
+  --color-google-border: var(--google-border);
+  --font-google: "Google Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -95,6 +99,10 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+  /* Google sign-in button: Google's light theme (#FFFFFF / #1F1F1F / #747775). */
+  --google: oklch(1 0 0);
+  --google-foreground: oklch(0.235 0 0);
+  --google-border: oklch(0.557 0.004 145);
 }
 
 .dark {
@@ -130,6 +138,10 @@
   --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.551 0.027 264.364);
+  /* Google sign-in button: Google's dark theme (#131314 / #E3E3E3 / #8E918F). */
+  --google: oklch(0.182 0.003 286);
+  --google-foreground: oklch(0.91 0 0);
+  --google-border: oklch(0.65 0.004 145);
 }
 
 @layer base {
