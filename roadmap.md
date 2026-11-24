@@ -33,3 +33,13 @@
 
 ## Shared user profiles across Atlas projects
 - [ ] Shared profiles (display name, avatar) across Atlas projects — blocked: needs a decided owning project/backend and a contract; Skills Foundry must not keep a duplicate profile copy.
+
+## 24 November 2026 — replacement GitHub source reconciliation
+
+- [x] Reconcile original `skills-foundry@8d04f875697ea2140603323529ad74e379cfe856` into the Lovable-connected `architecture-guardian-bot`, based on `257ba7a67096e406aebd938b8b928a1d4baba8b7`.
+- [x] Import 452 missing authored/released source files; omit only upstream `tsconfig.tsbuildinfo` as a build cache.
+- [x] Preserve the replacement's project/backend configuration, auth, MCP adapter, private-skill exclusions, patched dependencies/lockfile, Google styles, favicon and existing release timestamp.
+- [x] Bring forward the new Holonata math-shelf export, corpus extraction and Convergence Forge validation, and the expanded skills/catalog/harvest corpus.
+- [ ] Merge the recovery PR and verify Lovable ingests that commit; no production or database changes are implied.
+
+Exact attribution, overlapping-file decisions and executed checks are in `docs/provenance/receipts/2026-11-24-skills-foundry-source-import.md`. Earlier completion checkboxes and validation counts above remain historical evidence, not certification of the expanded corpus.
