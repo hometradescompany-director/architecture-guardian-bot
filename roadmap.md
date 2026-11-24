@@ -33,3 +33,7 @@
 
 ## Shared user profiles across Atlas projects
 - [ ] Shared profiles (display name, avatar) across Atlas projects — blocked: needs a decided owning project/backend and a contract; Skills Foundry must not keep a duplicate profile copy.
+
+## Commercial surface (2026-11-24)
+- [x] Landing, /catalog search, collections, proposed pricing, connect, account access state (receipt: `docs/provenance/receipts/2026-11-24-commercial-surface-launch-readiness.md`).
+- [ ] Paid launch — blocked: billing provider, entitlement record, download/delivery service, owner rights review, one-off price, source-restoration PR #1 resolution.

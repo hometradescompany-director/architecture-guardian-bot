@@ -1,0 +1,63 @@
+import type { ReactNode } from "react";
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+
+export function Eyebrow({ children }: { children: ReactNode }) {
+  return <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">{children}</p>;
+}
+
+export function Tag({ children, tone = "muted" }: { children: ReactNode; tone?: "muted" | "accent" | "warn" }) {
+  const tones = {
+    muted: "border-border text-muted-foreground",
+    accent: "border-primary/40 bg-primary/10 text-primary",
+    warn: "border-destructive/40 bg-destructive/10 text-destructive",
+  } as const;
+  return (
+    <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${tones[tone]}`}>
+      {children}
+    </span>
+  );
+}
+
+export function CopyBlock({ label, value }: { label: string; value: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="rounded-lg border border-border bg-muted/40">
+      <div className="flex items-center justify-between border-b border-border px-3 py-1.5">
+        <span className="text-[11px] font-medium text-muted-foreground">{label}</span>
+        <button
+          type="button"
+          onClick={() => {
+            void navigator.clipboard.writeText(value).then(() => {
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1500);
+            });
+          }}
+          className="text-[11px] font-medium text-primary hover:underline"
+        >
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+      <pre className="overflow-x-auto px-3 py-2.5 font-mono text-xs leading-relaxed text-foreground">{value}</pre>
+    </div>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+        <p>
+          Skills Foundry · Endless Technologies. Pages are projections of the repository; source systems stay
+          authoritative.
+        </p>
+        <nav className="flex flex-wrap gap-4">
+          <Link to="/catalog" className="hover:text-foreground">Catalog</Link>
+          <Link to="/collections" className="hover:text-foreground">Collections</Link>
+          <Link to="/pricing" className="hover:text-foreground">Pricing</Link>
+          <Link to="/connect" className="hover:text-foreground">Connect</Link>
+        </nav>
+      </div>
+    </footer>
+  );
+}

@@ -190,3 +190,29 @@ export const TYPED_STATES: TypedState[] = [
   "contradictory",
   "provenance_lost",
 ];
+
+export interface ReleaseRecord {
+  name: string;
+  version: string;
+  target: string;
+  contentHash: string;
+  generatedAt: string;
+}
+
+// Only release.json metadata (hash, target, manifest) — never released bodies.
+const releaseModules = import.meta.glob<ReleaseRecord>("../../releases/*/*/*/release.json", {
+  eager: true,
+  import: "default",
+});
+
+export const releases: ReleaseRecord[] = Object.values(releaseModules).map((r) => ({
+  name: r.name,
+  version: r.version,
+  target: r.target,
+  contentHash: r.contentHash,
+  generatedAt: r.generatedAt,
+}));
+
+export function releasesFor(name: string): ReleaseRecord[] {
+  return releases.filter((r) => r.name === name);
+}

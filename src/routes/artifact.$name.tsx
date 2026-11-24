@@ -71,7 +71,7 @@ function ArtifactDetail() {
     <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-4xl px-6 py-10">
         <Link
-          to="/"
+          to="/catalog"
           className="font-mono text-xs text-muted-foreground underline-offset-4 hover:underline"
         >
           ← all artifacts

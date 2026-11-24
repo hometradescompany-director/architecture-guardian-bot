@@ -95,3 +95,9 @@ no auth, no CRUD. Markdown already lives in source control; putting it in a tabl
 would create the second truth store this document exists to forbid. The viewer reads
 the filesystem at build time and renders it. The intelligence belongs in the skills
 and the tooling.
+
+The viewer now also carries a commercial presentation layer (landing, collections,
+pricing, connect). It is still a projection: collections reference catalog identities
+by name (`src/lib/commerce.ts`), store no skill bodies, and expose only metadata already
+public. Sign-in (Lovable Cloud auth) exists for accounts only; no paid entitlement,
+billing or download store exists yet.

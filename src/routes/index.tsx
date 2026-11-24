@@ -1,252 +1,156 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { artifacts, targets, describeMaybe } from "@/lib/foundry";
+import { artifacts, artifactByName } from "@/lib/foundry";
+import { COLLECTIONS } from "@/lib/commerce";
+import { Eyebrow, SiteFooter, Tag } from "@/components/site/bits";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Skills Foundry — reusable capability, with its provenance" },
+      { title: "Skills Foundry — reusable engineering procedures for AI assistants" },
       {
         name: "description",
         content:
-          "Twelve harvested skills and two deterministic tools, each with source provenance, compatibility, test state and release lineage.",
+          "Versioned SKILL.md procedures for architecture, provenance and skill release, each with its source, tests and lifecycle on record.",
       },
-      { property: "og:title", content: "Skills Foundry" },
+      { property: "og:title", content: "Skills Foundry — reusable engineering procedures" },
       {
         property: "og:description",
-        content:
-          "Reusable craft distilled from working systems — harvested, validated, versioned and released without owning anyone else's truth.",
+        content: "Architecture, provenance and release procedures your AI assistant can follow, with provenance on every skill.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: FoundryIndex,
+  component: Landing,
 });
 
-type FilterId =
-  | "all"
-  | "skill"
-  | "tooling"
-  | "plugin"
-  | "draft"
-  | "tested"
-  | "released"
-  | "atlas-specific"
-  | "generic";
-
-const FILTERS: Array<{ id: FilterId; label: string; group: string }> = [
-  { id: "all", label: "Everything", group: "" },
-  { id: "skill", label: "Skills", group: "Class" },
-  { id: "tooling", label: "Tooling", group: "Class" },
-  { id: "plugin", label: "Plugins", group: "Class" },
-  { id: "draft", label: "Draft", group: "Lifecycle" },
-  { id: "tested", label: "Tested", group: "Lifecycle" },
-  { id: "released", label: "Released", group: "Lifecycle" },
-  { id: "generic", label: "Generic", group: "Reach" },
-  { id: "atlas-specific", label: "Atlas-specific", group: "Reach" },
+const OUTCOMES = [
+  {
+    title: "Changes that fit the system",
+    body: "Your assistant searches what exists, extends it, and keeps events and data normalised instead of bolting on parallel modules.",
+  },
+  {
+    title: "Claims you can trace",
+    body: "Every skill records where it came from, what was tested and what is still unknown — typed absence, not guesswork.",
+  },
+  {
+    title: "Your own practice, packaged",
+    body: "Harvest working procedures into versioned skills, lint them, and export per-target releases with content hashes.",
+  },
 ];
 
-function Pill({
-  children,
-  tone = "neutral",
-}: {
-  children: React.ReactNode;
-  tone?: "neutral" | "accent" | "muted" | "warn";
-}) {
-  const tones = {
-    neutral: "border-border bg-muted/60 text-foreground",
-    accent: "border-primary/40 bg-primary/10 text-primary",
-    muted: "border-border bg-transparent text-muted-foreground",
-    warn: "border-destructive/40 bg-destructive/10 text-destructive",
-  } as const;
+function Landing() {
+  const publicSkills = artifacts.filter((a) => a.document !== null || a.entry.artifactClass === "tooling");
+  const tested = artifacts.filter((a) => a.entry.lifecycleStatus !== "draft").length;
   return (
-    <span
-      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium tracking-wide ${tones[tone]}`}
-    >
-      {children}
-    </span>
-  );
-}
-
-function FoundryIndex() {
-  const [filter, setFilter] = useState<FilterId>("all");
-
-  const visible = useMemo(() => {
-    return artifacts.filter(({ entry }) => {
-      switch (filter) {
-        case "all":
-          return true;
-        case "skill":
-        case "tooling":
-        case "plugin":
-          return entry.artifactClass === filter;
-        case "draft":
-        case "tested":
-        case "released":
-          return entry.lifecycleStatus === filter;
-        case "generic":
-          return entry.compatibility.targets.includes("generic");
-        case "atlas-specific":
-          return !entry.compatibility.targets.includes("generic");
-        default:
-          return true;
-      }
-    });
-  }, [filter]);
-
-  const counts = {
-    skills: artifacts.filter((a) => a.entry.artifactClass === "skill").length,
-    tooling: artifacts.filter((a) => a.entry.artifactClass === "tooling").length,
-    plugins: artifacts.filter((a) => a.entry.artifactClass === "plugin").length,
-  };
-
-  return (
-    <main className="min-h-screen bg-background">
-      <header className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-6 py-14">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">
-            Skills Foundry
-          </p>
-          <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
-            Reusable capability, distilled from working systems — without owning their
-            truth.
-          </h1>
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Source system → evidence → harvested competency → authored skill →
-            validation → versioned release → target activation. Every artifact below
-            carries where it came from, what it depends on, and what has actually been
-            verified.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs text-muted-foreground">
-            <span>
-              <strong className="text-foreground">{counts.skills}</strong> skills
-            </span>
-            <span>
-              <strong className="text-foreground">{counts.tooling}</strong> tools
-            </span>
-            <span>
-              <strong className="text-foreground">{counts.plugins}</strong> plugins
-            </span>
-            <span>
-              <strong className="text-foreground">{targets.length}</strong> target
-              profiles
-            </span>
+    <main className="bg-background">
+      <section className="border-b border-border">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[1.3fr_1fr] md:py-24">
+          <div>
+            <Eyebrow>Skills Foundry · Endless Technologies</Eyebrow>
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
+              Engineering procedures your AI assistant can actually follow.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
+              Portable SKILL.md procedures for architecture, provenance and release — each one versioned, with its
+              source and test record on the page. Use them in the assistant you already have.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/catalog" className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+                Browse skills
+              </Link>
+              <Link to="/collections" className="rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted">
+                Explore collections
+              </Link>
+              <Link to="/connect" className="rounded-md px-5 py-2.5 text-sm font-medium text-foreground hover:underline">
+                Connect →
+              </Link>
+            </div>
           </div>
+          <dl className="grid grid-cols-2 gap-px self-end overflow-hidden rounded-xl border border-border bg-border font-mono text-xs">
+            {[
+              [artifacts.length, "catalog artifacts"],
+              [tested, "tested or released"],
+              [publicSkills.length, "publicly readable"],
+              [COLLECTIONS.length, "collections"],
+            ].map(([n, l]) => (
+              <div key={String(l)} className="bg-card p-5">
+                <dt className="text-muted-foreground">{l}</dt>
+                <dd className="mt-2 text-2xl font-semibold text-foreground">{n}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </header>
+      </section>
 
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <div className="flex flex-wrap gap-2">
-          {FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setFilter(f.id)}
-              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
-                filter === f.id
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background text-muted-foreground hover:bg-muted"
-              }`}
-            >
-              {f.label}
-            </button>
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <Eyebrow>What you get</Eyebrow>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          {OUTCOMES.map((o) => (
+            <div key={o.title} className="border-t-2 border-primary pt-4">
+              <h2 className="text-base font-semibold text-foreground">{o.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{o.body}</p>
+            </div>
           ))}
         </div>
+      </section>
 
-        {visible.length === 0 ? (
-          <p className="mt-12 rounded-lg border border-dashed border-border p-8 text-center text-sm text-muted-foreground">
-            No artifacts in this class. That is a recorded absence, not an omission —
-            see <span className="font-mono">plugins/README.md</span> for why the
-            plugin shelf is deliberately empty.
-          </p>
-        ) : (
-          <ul className="mt-8 grid gap-4 md:grid-cols-2">
-            {visible.map(({ entry, description }) => {
-              const consumers = describeMaybe(entry.consumers);
-              return (
-                <li key={entry.name}>
-                  <Link
-                    to="/artifact/$name"
-                    params={{ name: entry.name }}
-                    className="flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <h2 className="text-base font-semibold text-foreground">
-                        {entry.displayName}
-                      </h2>
-                      <Pill tone={entry.artifactClass === "skill" ? "accent" : "neutral"}>
-                        {entry.artifactClass}
-                      </Pill>
-                    </div>
-                    <p className="mt-2 font-mono text-[11px] text-muted-foreground">
-                      {entry.name}
-                    </p>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      {description || entry.transformationNotes}
-                    </p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      <Pill tone="muted">v{entry.version}</Pill>
-                      <Pill tone="muted">{entry.lifecycleStatus}</Pill>
-                      <Pill tone="muted">from {entry.source.project}</Pill>
-                      {entry.dependencies.length > 0 && (
-                        <Pill tone="warn">
-                          {entry.dependencies.length} dependency
-                          {entry.dependencies.length > 1 ? "ies" : ""}
-                        </Pill>
-                      )}
-                    </div>
-                    <dl className="mt-4 space-y-1 border-t border-border pt-3 text-[11px] text-muted-foreground">
-                      <div className="flex gap-2">
-                        <dt className="w-24 shrink-0 font-medium">Targets</dt>
-                        <dd>{entry.compatibility.targets.join(", ")}</dd>
-                      </div>
-                      <div className="flex gap-2">
-                        <dt className="w-24 shrink-0 font-medium">Tests</dt>
-                        <dd>{entry.tests.status}</dd>
-                      </div>
-                      <div className="flex gap-2">
-                        <dt className="w-24 shrink-0 font-medium">Consumers</dt>
-                        <dd className={consumers.typed ? "italic" : ""}>
-                          {consumers.text}
-                        </dd>
-                      </div>
-                    </dl>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-
-        <section className="mt-16 rounded-xl border border-border bg-muted/30 p-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground">
-            Target profiles
-          </h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            A skill is configured per project, never forked per project.
-          </p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {targets.map((t) => (
-              <li key={t.id} className="rounded-lg border border-border bg-background p-4">
-                <p className="text-sm font-semibold text-foreground">{t.displayName}</p>
-                <p className="mt-1 font-mono text-[11px] text-muted-foreground">{t.id}</p>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  {t.summary}
-                </p>
+      <section className="border-y border-border bg-muted/30">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <Eyebrow>Collections</Eyebrow>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-foreground">Three bundles from the current catalog</h2>
+            </div>
+            <Link to="/collections" className="text-sm font-medium text-primary hover:underline">All collections →</Link>
+          </div>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {COLLECTIONS.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  to="/collections/$slug"
+                  params={{ slug: c.slug }}
+                  className="flex h-full flex-col rounded-xl border border-border bg-card p-5 hover:border-primary/50"
+                >
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-semibold text-foreground">{c.name}</h3>
+                    {c.flagship && <Tag tone="accent">flagship</Tag>}
+                  </div>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{c.tagline}</p>
+                  <p className="mt-4 font-mono text-[11px] text-muted-foreground">
+                    {c.members.length} artifacts ·{" "}
+                    {c.members.filter((m) => artifactByName(m)?.entry.lifecycleStatus === "released").length} released
+                  </p>
+                </Link>
               </li>
             ))}
           </ul>
-        </section>
+        </div>
+      </section>
 
-        <footer className="mt-16 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
-          <p>
-            This page is a projection of the repository, read at build time. It is not
-            a source of truth, and neither is any release it links to. Source systems
-            remain authoritative for their own doctrine.
-          </p>
-        </footer>
-      </div>
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <Eyebrow>Where things stand</Eyebrow>
+        <div className="mt-6 grid gap-6 text-sm leading-relaxed md:grid-cols-2">
+          <div className="rounded-xl border border-border p-5">
+            <h2 className="font-semibold text-foreground">Available now</h2>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
+              <li>Free browsing of the public catalog, provenance and test records</li>
+              <li>Free account sign-in</li>
+              <li>A private, key-protected read-only connection for the Causality Gundam methods (invited users)</li>
+            </ul>
+          </div>
+          <div className="rounded-xl border border-border p-5">
+            <h2 className="font-semibold text-foreground">Not yet available</h2>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
+              <li>Paid plans and collection purchases (proposed pricing only)</li>
+              <li>Downloads and per-account delivery</li>
+              <li>Automatic pull-request review — planned, not built</li>
+            </ul>
+            <Link to="/pricing" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">See proposed pricing →</Link>
+          </div>
+        </div>
+      </section>
+      <SiteFooter />
     </main>
   );
 }
