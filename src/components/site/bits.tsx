@@ -60,6 +60,7 @@ export function SiteFooter() {
           <Link to="/collections" className="hover:text-foreground">Collections</Link>
           <Link to="/pricing" className="hover:text-foreground">Pricing</Link>
           <Link to="/connect" className="hover:text-foreground">Connect</Link>
+          <Link to="/licensing" className="hover:text-foreground">Licence</Link>
         </nav>
       </div>
     </footer>
@@ -84,6 +85,7 @@ export function EvaluationKitDownload({ compact = false }: { compact?: boolean }
         Installation walkthrough &amp; first-use example
       </Link>
       {!compact && <p className="mt-1 break-all font-mono text-[11px] text-muted-foreground">{kit.contentHash}</p>}
+      <p className="mt-2 text-xs text-muted-foreground">Free personal and internal commercial use; no skill resale or redistribution. <Link to="/licensing" className="text-primary underline underline-offset-4">Read the licence</Link> and <a href={kit.licenceUrl} download="system-architect-2.0.0-LICENSE.txt" className="text-primary underline underline-offset-4">save it with your kit</a>.</p>
     </div>
   );
 }

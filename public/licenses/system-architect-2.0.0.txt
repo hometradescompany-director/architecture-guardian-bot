@@ -1,0 +1,63 @@
+SKILLS FOUNDRY INTERNAL-USE LICENCE — SYSTEM ARCHITECT 2.0.0
+Effective date: 25 November 2026
+
+1. Scope and licensor
+Jarrod Cobb grants this licence only to the extent of rights he controls in the
+System Architect 2.0.0 generic evaluation kit distributed by Skills Foundry.
+It covers SKILL.md, agents/openai.yaml and references/spine-placement.md whose
+combined exporter content hash is:
+sha256:90587c41e4af2ee9c788f95a5cad2c48b8854338e41c742bd69d538acb1f9076
+The kit's accompanying install guide and release record are also covered.
+This is not an open-source licence or a licence to the Foundry repository,
+other catalog artifacts, private Causality Gundam skills, or third-party material.
+Separate third-party rights and notices remain applicable and are not overridden.
+
+2. Permission
+You may, without a licence fee, download, store, copy, use and adapt the covered
+material for your own personal projects or your organisation's internal work,
+including commercial business projects. Employees and contractors may access it
+only while working on your behalf, subject to these same restrictions.
+You may supply it to an AI assistant solely to perform that permitted work,
+provided this does not authorise public sharing or third-party redistribution.
+You are responsible for checking your provider's data-use terms.
+No Foundry subscription or paid entitlement is created by this licence.
+
+3. No skill resale or redistribution
+You may not sell, sublicense, publish, distribute or otherwise make the covered
+skill, its reference files or adaptations available outside that permitted
+internal use, whether free or paid. Do not include them in a public repository,
+skill marketplace, downloadable product or externally accessible skill service.
+Sharing with employees or contractors solely as allowed in section 2 is permitted;
+they receive no independent redistribution rights.
+
+4. Your work remains yours
+These restrictions concern the skill materials, not the independent code, products,
+services or other work you create with their assistance. You may commercialise
+that work without a Foundry royalty, provided it does not redistribute the skill
+materials. This licence does not claim ownership of general ideas or methods,
+independently developed work, or third-party rights.
+
+5. Notices and provenance
+Retain this licence, existing attribution and provenance records with internal
+copies. Mark your modifications as modifications; do not misrepresent an adapted
+copy as an unchanged Foundry release. No trademark or endorsement rights are given.
+All rights not expressly granted are reserved.
+
+6. Warranty and responsibility
+The material is supplied "as is", without warranties to the extent permitted by
+law. It guides an assistant and does not guarantee accuracy, security, regulatory
+compliance or architectural correctness. You remain responsible for reviewing
+its recommendations and any resulting changes. To the extent permitted by law,
+the licensor is not liable for loss resulting from use of the material.
+Nothing excludes or limits rights or remedies that cannot lawfully be excluded,
+including applicable Australian Consumer Law protections.
+
+7. Duration and breach
+Permission continues while you comply with these terms. If you breach them,
+stop the prohibited use and remove unauthorised copies; rights may terminate for
+uncured breach. A separate written licence is required for broader distribution.
+Future licence changes do not retroactively narrow this grant for copies of the
+identified release obtained under these terms.
+
+Keep this file beside your extracted evaluation package. It is distributed
+separately to preserve the existing immutable archive and canonical content hash.

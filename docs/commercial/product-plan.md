@@ -12,6 +12,10 @@ Recorded 2026-11-24. Source: earlier owner/ChatGPT proposal, recovered in this p
 - Customer pages say "evaluation available, paid plans coming" with provisional AUD prices. Internal launch blockers live in the readiness receipts, not on the pricing page.
 
 ## Remaining setup before paid plans (owner/developer view)
+
+### System Architect licence — owner-selected 25 November 2026
+The free System Architect 2.0.0 generic kit permits personal and internal commercial use and adaptation, but not resale or redistribution of the skill. Independent work created with its assistance may be commercialised. The scoped grant covers only rights controlled by the licensor, preserving third-party notices and private-artifact custody. Full terms: `public/licenses/system-architect-2.0.0.txt`, displayed at `/licensing` and downloadable separately beside the unchanged immutable archive. This does not clear rights for other catalog entries or create paid access. Legal enforceability has not been independently reviewed by counsel.
+
 - Checkout: no payment provider configured; choose and connect one.
 - Entitlements: no access record links an account to a plan; sign-in grants nothing paid.
 - Delivery: per-customer download/MCP access for paid content (licence-bound keys or accounts).

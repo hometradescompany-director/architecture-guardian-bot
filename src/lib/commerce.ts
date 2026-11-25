@@ -123,6 +123,7 @@ export const EVALUATION_KIT = {
   target: "generic",
   url: "/downloads/system-architect-2.0.0-generic-evaluation.tar.gz",
   filename: "system-architect-2.0.0-generic-evaluation.tar.gz",
+  licenceUrl: "/licenses/system-architect-2.0.0.txt",
   contentHash: "sha256:90587c41e4af2ee9c788f95a5cad2c48b8854338e41c742bd69d538acb1f9076",
   label: "System Architect evaluation kit",
   scope: "One skill for evaluation — not a whole paid collection.",
