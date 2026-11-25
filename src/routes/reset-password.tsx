@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/reset-password")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Choose a new password — Skills Foundry" },
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/reset-password")({
       { property: "og:description", content: "Set a new password for your Skills Foundry account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
     ],
   }),
   component: ResetPasswordPage,

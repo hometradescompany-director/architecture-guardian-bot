@@ -3,23 +3,26 @@ import { useMemo, useState } from "react";
 import { artifacts, targets, describeMaybe } from "@/lib/foundry";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Skills Foundry — reusable capability, with its provenance" },
       {
         name: "description",
         content:
-          "Twelve harvested skills and two deterministic tools, each with source provenance, compatibility, test state and release lineage.",
+          "Browse reusable engineering skills and tools with recorded source provenance, compatibility, validation state and release lineage.",
       },
-      { property: "og:title", content: "Skills Foundry" },
+      { property: "og:title", content: "Skills Foundry — reusable capability, with its provenance" },
       {
         property: "og:description",
         content:
           "Reusable craft distilled from working systems — harvested, validated, versioned and released without owning anyone else's truth.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://swarm.enterprises/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://swarm.enterprises/" }],
   }),
   component: FoundryIndex,
 });

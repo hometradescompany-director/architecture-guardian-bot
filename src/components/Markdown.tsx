@@ -102,10 +102,11 @@ export function Markdown({ source }: { source: string }) {
       continue;
     }
 
-    const h = /^(#{1,4})\s+(.*)$/.exec(line);
+    const h = /^(#{1,6})\s+(.*)$/.exec(line);
     if (h) {
       const level = h[1]?.length ?? 1;
-      const Tag = (["h1", "h2", "h3", "h4"][level - 1] ?? "h4") as "h1";
+      // The artifact page owns H1; presentation only, leaving authored Markdown unchanged.
+      const Tag = (["h2", "h3", "h4", "h5", "h6", "h6"] as const)[level - 1] ?? "h6";
       blocks.push(
         <Tag key={key++} className={heading[level]}>
           {inline(h[2] ?? "", `h${key}`)}
@@ -208,7 +209,7 @@ export function Markdown({ source }: { source: string }) {
     while (
       i < lines.length &&
       (lines[i] ?? "").trim() &&
-      !/^(#{1,4}\s|```|>|\s*[-*]\s|\s*\d+\.\s|\|)/.test(lines[i] ?? "")
+      !/^(#{1,6}\s|```|>|\s*[-*]\s|\s*\d+\.\s|\|)/.test(lines[i] ?? "")
     ) {
       para.push(lines[i] ?? "");
       i += 1;

@@ -15,6 +15,7 @@ type Mode = "sign-in" | "sign-up" | "forgot";
 const RETURN_KEY = "skills-foundry:return-to";
 
 export const Route = createFileRoute("/auth")({
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>): { redirect?: string } =>
     typeof search["redirect"] === "string" ? { redirect: search["redirect"] } : {},
   head: () => ({

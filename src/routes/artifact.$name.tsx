@@ -3,12 +3,14 @@ import { Markdown } from "@/components/Markdown";
 import { artifactByName, describeMaybe, stripFrontmatter, targets } from "@/lib/foundry";
 
 export const Route = createFileRoute("/artifact/$name")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const artifact = artifactByName(params.name);
     if (!artifact) throw notFound();
     return artifact;
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params }) => {
+    const url = `https://swarm.enterprises/artifact/${encodeURIComponent(params.name)}`;
     const title = loaderData
       ? `${loaderData.entry.displayName} — Skills Foundry`
       : "Skills Foundry";
@@ -23,8 +25,10 @@ export const Route = createFileRoute("/artifact/$name")({
         { property: "og:title", content: title },
         { property: "og:description", content: description.slice(0, 155) },
         { property: "og:type", content: "article" },
+        { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
       ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: ArtifactDetail,

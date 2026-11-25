@@ -10,5 +10,6 @@ async function handle({ request }: { request: Request }) {
 }
 
 export const Route = createFileRoute('/mcp')({
+  staticData: { sitemap: false },
   server: { handlers: { POST: handle, GET: handle, DELETE: handle } },
 });

@@ -43,3 +43,9 @@
 - [ ] Merge the recovery PR and verify Lovable ingests that commit; no production or database changes are implied.
 
 Exact attribution, overlapping-file decisions and executed checks are in `docs/provenance/receipts/2026-11-24-skills-foundry-source-import.md`. Earlier completion checkboxes and validation counts above remain historical evidence, not certification of the expanded corpus.
+
+## 25 November 2026 — SEO corrections
+- [x] Verify stale findings against current source and refresh foundation checks.
+- [x] Add descriptive leaf metadata, self-referencing public canonicals, and demote displayed documentation headings without changing canonical files.
+- [x] Add router-derived public sitemap and robots reference; exclude auth, reset, account and MCP paths.
+- [x] Verify preview sitemap (107 unique public URLs, HTTP 200, no auth/reset/account/MCP entries or invented lastmod), artifact single H1 and self-canonical, homepage metadata and signed-out account redirect; 10 SEO/auth tests passed and automatic build reported OK. Corrections await publication for the live site.
