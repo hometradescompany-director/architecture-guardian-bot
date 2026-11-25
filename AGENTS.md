@@ -13,3 +13,7 @@
 - App sign-in uses Lovable Cloud auth (email/password, Google, Lovable); signed-in pages live under `src/routes/_authenticated/` and no local profile table exists — why: shared user profiles must have one owning Atlas backend, never a duplicate copy here.
 - Search discovery uses the router-derived sitemap with required per-route decisions and public catalog metadata for artifact URLs; omit inferred lastmod timestamps — why: route changes stay discoverable without exposing authenticated content or inventing freshness.
 - Artifact pages own the primary H1; render documentation headings one level lower without editing authored files — why: preserve canonical doctrine while keeping a clear page hierarchy.
+
+- Commercial pages are metadata-only projections referencing canonical catalog identities; pricing remains provisional and signing in grants no paid entitlement — why: avoid duplicate storage or invented billing authority.
+- Public skill bodies require the explicit reviewed allowlist in `src/lib/public-docs.ts` and matching literal Vite imports; imported catalog entries alone never authorize publication — why: preserve private payload custody during source restoration.
+- The free evaluation archive is the committed generic System Architect exporter release plus an external install guide at one static URL; its bytes must reproduce from `tooling/evaluation-kit/build.mjs` — why: provide verifiable delivery without arbitrary file access.

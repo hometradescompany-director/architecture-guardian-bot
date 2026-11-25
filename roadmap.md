@@ -44,6 +44,13 @@
 
 Exact attribution, overlapping-file decisions and executed checks are in `docs/provenance/receipts/2026-11-24-skills-foundry-source-import.md`. Earlier completion checkboxes and validation counts above remain historical evidence, not certification of the expanded corpus.
 
+## 25 November 2026 — approved evaluation journey restoration
+- [x] Inspect approved commits `2392f88` and `f42cdbb` against current source; reproduce catalog and download 404s.
+- [x] Restore approved public product pages and immutable generic System Architect kit, preserving current SEO, authentication, backend configuration and canonical sources.
+- [x] Verify exporter reproducibility, public-document allowlist, served-browser private payload exclusion, 36 affected tests and ten desktop/mobile download clicks.
+- [x] Save dated provenance receipt and bounded restoration for commit without deploying.
+- [ ] Rerun the existing compiled-browser MCP exclusion test when `.output/public` is available from a production build; the harness reports build OK but does not leave that directory here. Served HTML/JavaScript exclusion passed independently; no deployment authorised.
+
 ## 25 November 2026 — SEO corrections
 - [x] Verify stale findings against current source and refresh foundation checks.
 - [x] Add descriptive leaf metadata, self-referencing public canonicals, and demote displayed documentation headings without changing canonical files.

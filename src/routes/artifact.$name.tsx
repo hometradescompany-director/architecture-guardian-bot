@@ -1,3 +1,5 @@
+import { normalizeDependencies } from "@/lib/dependencies";
+import { EvaluationKitDownload } from "@/components/site/bits";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Markdown } from "@/components/Markdown";
 import { artifactByName, describeMaybe, stripFrontmatter, targets } from "@/lib/foundry";
@@ -44,9 +46,9 @@ function Row({
   typed?: boolean;
 }) {
   return (
-    <div className="grid grid-cols-[10rem_1fr] gap-3 border-b border-border py-2.5 text-sm last:border-b-0">
+    <div className="grid grid-cols-1 sm:grid-cols-[10rem_minmax(0,1fr)] gap-3 border-b border-border py-2.5 text-sm last:border-b-0">
       <dt className="font-medium text-foreground">{label}</dt>
-      <dd className={typed ? "italic text-muted-foreground" : "text-muted-foreground"}>
+      <dd className={typed ? "break-words italic text-muted-foreground" : "break-words text-muted-foreground"}>
         {value}
       </dd>
     </div>
@@ -75,7 +77,7 @@ function ArtifactDetail() {
     <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-4xl px-6 py-10">
         <Link
-          to="/"
+          to="/catalog"
           className="font-mono text-xs text-muted-foreground underline-offset-4 hover:underline"
         >
           ← all artifacts
@@ -103,6 +105,8 @@ function ArtifactDetail() {
             </p>
           )}
         </header>
+
+        {entry.name === "system-architect" && <div className="mt-6"><EvaluationKitDownload /></div>}
 
         <section className="mt-8">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-foreground">
@@ -172,9 +176,9 @@ function ArtifactDetail() {
               value={
                 entry.dependencies.length ? (
                   <ul className="space-y-1">
-                    {entry.dependencies.map((d) => (
-                      <li key={d.name}>
-                        <span className="text-foreground">{d.name}</span> — {d.standing}
+                    {normalizeDependencies(entry.dependencies).map((d, i) => (
+                      <li key={`${d.name}-${i}`}>
+                        <span className="text-foreground">{d.name}</span> — {d.kind} · standing {d.standing}
                         {d.note ? ` · ${d.note}` : ""}
                       </li>
                     ))}

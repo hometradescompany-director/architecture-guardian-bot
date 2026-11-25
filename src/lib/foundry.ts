@@ -44,7 +44,8 @@ export interface CatalogEntry {
     supersededBy: Maybe<string>;
   };
   compatibility: { targets: string[]; runtimeRequirements: string[] };
-  dependencies: Array<{ kind: string; name: string; standing: string; note?: string }>;
+  /** Canonical JSON may hold strings or objects; render via normalizeDependencies(). */
+  dependencies: unknown[];
   tests: { status: string; lastVerified: string };
   release: { contentHash: Maybe<string>; generatedArtifact: Maybe<string> };
   consumers: Maybe<string[]>;
@@ -76,24 +77,41 @@ const catalogModules = import.meta.glob<CatalogEntry>("../../catalog/*.json", {
   import: "default",
 });
 
-// Private Causality Gundam skill bodies are served only through the authenticated /mcp
-// endpoint; they are excluded here so they never reach browser bundles. Vite requires
-// literal glob patterns, so the exclusions are inlined.
-const skillDocs = import.meta.glob<string>(
-  ["../../.agents/skills/*/SKILL.md", "!../../.agents/skills/atlas-*/**", "!../../.agents/skills/semantic-gravity/**"],
-  { eager: true, query: "?raw", import: "default" },
-);
-
+// Reviewed public-document allowlist (see public-docs.ts). Every pattern names one
+// reviewed skill; there is NO wildcard over skill directories, so a newly restored or
+// imported skill never enters the public bundle merely by existing. Private Causality
+// Gundam bodies are served only through the authenticated /mcp endpoint.
+// Vite requires literal glob patterns; keep this list in step with PUBLIC_SKILL_DOCS.
 const skillFiles = import.meta.glob<string>(
-  ["../../.agents/skills/*/**/*.{md,yaml,mjs}", "!../../.agents/skills/atlas-*/**", "!../../.agents/skills/semantic-gravity/**"],
+  [
+    "../../.agents/skills/epistemic-reviewer/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/event-spine-designer/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/federation-contract-author/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/knowledge-capture/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/migration-author/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/module-scaffolder/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/provenance-guardian/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/registry-designer/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/security-reviewer/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/skill-harvester/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/system-architect/**/*.{md,yaml,mjs}",
+    "../../.agents/skills/witness-integrator/**/*.{md,yaml,mjs}",
+  ],
   { eager: true, query: "?raw", import: "default" },
 );
 
-const toolingDocs = import.meta.glob<string>("../../tooling/*/README.md", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-});
+const skillDocs: Record<string, string> = Object.fromEntries(
+  Object.entries(skillFiles).filter(([p]) => /^\.\.\/\.\.\/\.agents\/skills\/[^/]+\/SKILL\.md$/.test(p)),
+);
+
+const toolingDocs = import.meta.glob<string>(
+  [
+    "../../tooling/doctrine-linter/README.md",
+    "../../tooling/skill-exporter/README.md",
+    "../../tooling/validation/README.md",
+  ],
+  { eager: true, query: "?raw", import: "default" },
+);
 
 const targetModules = import.meta.glob<TargetProfile>("../../targets/*/profile.json", {
   eager: true,
@@ -190,3 +208,29 @@ export const TYPED_STATES: TypedState[] = [
   "contradictory",
   "provenance_lost",
 ];
+
+export interface ReleaseRecord {
+  name: string;
+  version: string;
+  target: string;
+  contentHash: string;
+  generatedAt: string;
+}
+
+// Only release.json metadata (hash, target, manifest) — never released bodies.
+const releaseModules = import.meta.glob<ReleaseRecord>("../../releases/*/*/*/release.json", {
+  eager: true,
+  import: "default",
+});
+
+export const releases: ReleaseRecord[] = Object.values(releaseModules).map((r) => ({
+  name: r.name,
+  version: r.version,
+  target: r.target,
+  contentHash: r.contentHash,
+  generatedAt: r.generatedAt,
+}));
+
+export function releasesFor(name: string): ReleaseRecord[] {
+  return releases.filter((r) => r.name === name);
+}
