@@ -80,6 +80,9 @@ export function EvaluationKitDownload({ compact = false }: { compact?: boolean }
       <p className="mt-2 text-xs text-muted-foreground">
         {kit.displayName} {kit.version} · {kit.scope} Includes SKILL.md, references, release record and install guide.
       </p>
+      <Link to="/connect" hash="system-architect-install" className="mt-2 inline-block text-xs font-medium text-primary underline underline-offset-4">
+        Installation walkthrough &amp; first-use example
+      </Link>
       {!compact && <p className="mt-1 break-all font-mono text-[11px] text-muted-foreground">{kit.contentHash}</p>}
     </div>
   );
