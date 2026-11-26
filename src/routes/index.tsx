@@ -55,7 +55,7 @@ function Landing() {
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
               Portable SKILL.md procedures for architecture, provenance and release — each one versioned, with its
-              source and test record on the page. Use them in the assistant you already have.
+              public summary and lifecycle on the page. Use them in the assistant you already have.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/catalog" className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
@@ -138,7 +138,7 @@ function Landing() {
             <h2 className="font-semibold text-foreground">Available now</h2>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
               <li>Free System Architect evaluation kit (download)</li>
-              <li>Free browsing of the public catalog, provenance and test records</li>
+              <li>Free browsing of public names, summaries and lifecycle</li>
               <li>Free account sign-in</li>
               <li>A private, key-protected read-only connection for the Causality Gundam methods (invited users)</li>
             </ul>

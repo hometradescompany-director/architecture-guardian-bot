@@ -19,8 +19,8 @@ export const KIT = {
   version: '2.0.0',
   target: 'generic',
   dir: 'system-architect-2.0.0-generic',
-  archive: 'public/downloads/system-architect-2.0.0-generic-evaluation.tar.gz',
-  url: '/downloads/system-architect-2.0.0-generic-evaluation.tar.gz',
+  archive: 'public/downloads/system-architect-2.0.0-generic-evaluation-licensed.tar.gz',
+  url: '/downloads/system-architect-2.0.0-generic-evaluation-licensed.tar.gz',
 };
 
 const INSTALL = (hash) => `# System Architect 2.0.0 — free evaluation kit
@@ -32,6 +32,14 @@ Contents:
 - skill/            the exported skill, byte-identical to the canonical source
 - release.json      exporter record: content hash, file manifest, provenance, lineage
 - INSTALL.md        this file (not part of the hashed skill content)
+- LICENSE.txt       the authoritative internal-use licence (outside skill/)
+
+## Licence
+
+Read LICENSE.txt before using the skill. Personal and internal commercial use
+and adaptation are permitted; resale or redistribution of the skill is not.
+Retain LICENSE.txt with internal copies. Independent work created with the
+skill's assistance remains yours. Full terms in LICENSE.txt govern this kit.
 
 Content hash: ${hash}
 
@@ -66,6 +74,7 @@ export function buildKit({ check = false } = {}) {
   const stage = mkdtempSync(join(tmpdir(), 'kit-'));
   const root = join(stage, KIT.dir);
   cpSync(relDir, root, { recursive: true });
+  cpSync('public/licenses/system-architect-2.0.0.txt', join(root, 'LICENSE.txt'));
   writeFileSync(join(root, 'INSTALL.md'), INSTALL(release.contentHash));
   const out = check ? join(stage, 'check.tar.gz') : KIT.archive;
   const tarPath = join(stage, 'kit.tar');

@@ -79,13 +79,13 @@ export function EvaluationKitDownload({ compact = false }: { compact?: boolean }
         Download free evaluation kit
       </a>
       <p className="mt-2 text-xs text-muted-foreground">
-        {kit.displayName} {kit.version} · {kit.scope} Includes SKILL.md, references, release record and install guide.
+        {kit.displayName} {kit.version} · {kit.scope} Includes SKILL.md, references, release record, install guide and LICENSE.txt.
       </p>
       <Link to="/connect" hash="system-architect-install" className="mt-2 inline-block text-xs font-medium text-primary underline underline-offset-4">
         Installation walkthrough &amp; first-use example
       </Link>
       {!compact && <p className="mt-1 break-all font-mono text-[11px] text-muted-foreground">{kit.contentHash}</p>}
-      <p className="mt-2 text-xs text-muted-foreground">Free personal and internal commercial use; no skill resale or redistribution. <Link to="/licensing" className="text-primary underline underline-offset-4">Read the licence</Link> and <a href={kit.licenceUrl} download="system-architect-2.0.0-LICENSE.txt" className="text-primary underline underline-offset-4">save it with your kit</a>.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Free personal and internal commercial use; no skill resale or redistribution. LICENSE.txt is included. <Link to="/licensing" className="text-primary underline underline-offset-4">Read the licence</Link> or <a href={kit.licenceUrl} download="system-architect-2.0.0-LICENSE.txt" className="text-primary underline underline-offset-4">download a separate copy</a>.</p>
     </div>
   );
 }

@@ -56,3 +56,9 @@ Exact attribution, overlapping-file decisions and executed checks are in `docs/p
 - [x] Add descriptive leaf metadata, self-referencing public canonicals, and demote displayed documentation headings without changing canonical files.
 - [x] Add router-derived public sitemap and robots reference; exclude auth, reset, account and MCP paths.
 - [x] Verify preview sitemap (107 unique public URLs, HTTP 200, no auth/reset/account/MCP entries or invented lastmod), artifact single H1 and self-canonical, homepage metadata and signed-out account redirect; 10 SEO/auth tests passed and automatic build reported OK. Corrections await publication for the live site.
+
+## 26 November 2026 — licensed evaluation and metadata custody
+- [x] Include the authoritative licence and install reference in a reproducible new evaluation archive; preserve canonical skill hashes and the historical download URL.
+- [x] Remove detailed artifact metadata (provenance, dependencies, validation and release records) from public pages and browser data; retain public names and summaries. Access fails closed; sign-in is not payment.
+- [ ] Enable verified paid-account retrieval once a real billing/entitlement authority is connected; blocked by absent billing, not replaced with a fake paid flag.
+- [x] Verify desktop/mobile real downloads, exact licence/source bytes, and anonymous/free-account metadata exclusion; save receipt and commit without publication. Focused tests 30/30; MCP 35/36 (compiled-browser output unavailable), automatic preview build OK.

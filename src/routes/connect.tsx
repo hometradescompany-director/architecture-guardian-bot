@@ -69,11 +69,11 @@ function Connect() {
             <li>
               <h3 className="font-semibold text-foreground">1. Download and unpack</h3>
               <p className="mt-2">Save the archive using the download above. Open it with your archive utility and extract it. You should get a folder named <code className="break-all font-mono text-foreground">system-architect-2.0.0-generic</code>.</p>
-              <div className="mt-3"><CopyBlock label="Optional terminal extraction — run in the download folder" value={"tar -xzf system-architect-2.0.0-generic-evaluation.tar.gz"} /></div>
+              <div className="mt-3"><CopyBlock label="Optional terminal extraction — run in the download folder" value={"tar -xzf system-architect-2.0.0-generic-evaluation-licensed.tar.gz"} /></div>
             </li>
             <li>
               <h3 className="font-semibold text-foreground">2. Review the files</h3>
-              <p className="mt-2">Read INSTALL.md and the skill before using it. Keep release.json as the provenance and content-hash record. Inside <code className="font-mono text-foreground">skill/</code> you should find:</p>
+              <p className="mt-2">Read INSTALL.md, LICENSE.txt and the skill before using it. The licence permits personal and internal commercial use, not skill resale or redistribution. Keep LICENSE.txt with your internal copies and release.json as the provenance and content-hash record. Inside <code className="font-mono text-foreground">skill/</code> you should find:</p>
               <div className="mt-3"><CopyBlock label="Exported skill contents" value={"skill/SKILL.md\nskill/agents/openai.yaml\nskill/references/spine-placement.md"} /></div>
               <p className="mt-2">The reference and agent metadata belong with SKILL.md; do not copy just the Markdown file.</p>
             </li>

@@ -16,5 +16,6 @@
 
 - Commercial pages are metadata-only projections referencing canonical catalog identities; pricing remains provisional and signing in grants no paid entitlement — why: avoid duplicate storage or invented billing authority.
 - Public skill bodies require the explicit reviewed allowlist in `src/lib/public-docs.ts` and matching literal Vite imports; imported catalog entries alone never authorize publication — why: preserve private payload custody during source restoration.
-- The free evaluation archive is the committed generic System Architect exporter release plus an external install guide at one static URL; its bytes must reproduce from `tooling/evaluation-kit/build.mjs` — why: provide verifiable delivery without arbitrary file access.
-- Evaluation licence text is a standalone public sidecar rendered verbatim by the licensing route and linked beside the immutable download — why: preserve release bytes and maintain one authoritative terms document.
+- Evaluation archives are versioned static exporter releases plus an external install guide and licence; bytes must reproduce from `tooling/evaluation-kit/build.mjs`, retaining prior URLs — why: preserve canonical hashes and delivery history without arbitrary file access.
+- Evaluation licence text is owned by the public sidecar, rendered verbatim by the licensing route and copied into the archive outside skill/ — why: maintain one authoritative terms document without changing hashed skill bytes.
+- Public catalog data uses the explicit generated summary projection, never raw canonical catalog/release imports; detailed records remain unavailable until a verified paid-entitlement authority exists — why: removing fields after bundling or treating sign-in as payment is not access control.

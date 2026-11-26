@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { collectionBySlug, BYO_MODEL_NOTE } from "@/lib/commerce";
-import { artifactByName, releasesFor } from "@/lib/foundry";
+import { artifactByName } from "@/lib/foundry";
 import { Eyebrow, SiteFooter, Tag, EvaluationKitDownload } from "@/components/site/bits";
 
 export const Route = createFileRoute("/collections/$slug")({
@@ -36,8 +36,7 @@ export const Route = createFileRoute("/collections/$slug")({
 });
 
 function deliveryFor(name: string): string {
-  const rel = releasesFor(name);
-  if (rel.length) return `Exported release: ${rel.map((r) => `${r.version} → ${r.target}`).join(", ")}`;
+  if (name === "system-architect") return "Free evaluation kit available";
   const a = artifactByName(name);
   if (a?.entry.artifactClass === "tooling") return `Repository tooling (tooling/${name}); no packaged release`;
   if (a?.document) return "Readable on its artifact page; no exported release yet";
@@ -86,7 +85,6 @@ function CollectionDetail() {
                 <th className="px-4 py-2 font-medium">Artifact</th>
                 <th className="px-4 py-2 font-medium">Version</th>
                 <th className="px-4 py-2 font-medium">Lifecycle</th>
-                <th className="px-4 py-2 font-medium">Validation</th>
                 <th className="px-4 py-2 font-medium">Delivery</th>
               </tr>
             </thead>
@@ -109,7 +107,6 @@ function CollectionDetail() {
                       {artifact?.entry.lifecycleStatus ?? "unknown"}
                     </Tag>
                   </td>
-                  <td className="px-4 py-3 text-xs text-muted-foreground">{artifact?.entry.tests.status ?? "unknown"}</td>
                   <td className="px-4 py-3 text-xs text-muted-foreground">{deliveryFor(name)}</td>
                 </tr>
               ))}

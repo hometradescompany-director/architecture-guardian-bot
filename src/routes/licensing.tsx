@@ -25,7 +25,7 @@ function Licensing() {
     <div className="mx-auto max-w-4xl px-6 py-14">
       <h1 className="text-3xl font-semibold text-foreground">System Architect licence</h1>
       <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Free to use and adapt for personal projects and internal business work. Do not resell or redistribute the skill. You may sell the independent work you create with its assistance.</p>
-      <p className="mt-3 text-sm text-muted-foreground">These terms apply only to the identified System Architect 2.0.0 kit, not other Foundry artifacts or private skills. The original archive is unchanged; save the licence alongside it.</p>
+      <p className="mt-3 text-sm text-muted-foreground">These terms apply only to the identified System Architect 2.0.0 kit, not other Foundry artifacts or private skills. The current evaluation download includes LICENSE.txt and an installation guide that references it; the skill files and their content hash are unchanged.</p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Button asChild><a href={EVALUATION_KIT.licenceUrl} download="system-architect-2.0.0-LICENSE.txt">Download licence</a></Button>
         <Button asChild variant="outline"><Link to="/connect" hash="system-architect-install">Installation walkthrough</Link></Button>

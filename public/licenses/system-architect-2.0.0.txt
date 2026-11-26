@@ -59,5 +59,6 @@ uncured breach. A separate written licence is required for broader distribution.
 Future licence changes do not retroactively narrow this grant for copies of the
 identified release obtained under these terms.
 
-Keep this file beside your extracted evaluation package. It is distributed
-separately to preserve the existing immutable archive and canonical content hash.
+Keep this file with your extracted evaluation package and internal copies.
+The licensed evaluation archive includes it outside the hashed skill content;
+the same terms are also available as a standalone download.
