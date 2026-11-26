@@ -7,16 +7,16 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Skills Foundry — reusable engineering procedures for AI assistants" },
+      { title: "Free AI Skills & Engineering Procedures | Skills Foundry" },
       {
         name: "description",
         content:
-          "Versioned SKILL.md procedures for architecture, provenance and skill release, each with its source, tests and lifecycle on record.",
+          "Explore portable SKILL.md files and versioned engineering procedures. Download the free System Architect starter skill with step-by-step installation instructions.",
       },
-      { property: "og:title", content: "Skills Foundry — reusable engineering procedures" },
+      { property: "og:title", content: "Free AI Skills & Engineering Procedures | Skills Foundry" },
       {
         property: "og:description",
-        content: "Architecture, provenance and release procedures your AI assistant can follow, with provenance on every skill.",
+        content: "Explore portable SKILL.md files and versioned engineering procedures. Download the free System Architect starter skill with step-by-step installation instructions.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -53,6 +53,10 @@ function Landing() {
             <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
               Engineering procedures your AI assistant can actually follow.
             </h1>
+            <p className="mt-4 text-base font-medium text-foreground">Free AI skills. Built for real engineering.</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Start with the free System Architect skill. Paid plans and collections are coming.
+            </p>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
               Portable SKILL.md procedures for architecture, provenance and release — each one versioned, with its
               public summary and lifecycle on the page. Use them in the assistant you already have.
