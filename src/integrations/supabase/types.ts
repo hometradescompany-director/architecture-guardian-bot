@@ -14,7 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      architecture_review_gateway_state: {
+        Row: {
+          blocked_at: string
+          id: string
+          reason: string
+          safe_message: string
+          status_code: number
+        }
+        Insert: {
+          blocked_at?: string
+          id: string
+          reason: string
+          safe_message: string
+          status_code: number
+        }
+        Update: {
+          blocked_at?: string
+          id?: string
+          reason?: string
+          safe_message?: string
+          status_code?: number
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

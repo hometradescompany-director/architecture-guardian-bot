@@ -22,6 +22,8 @@
     "test:mcp": "bun tooling/mcp/generate-causality-gundam-payload.mjs --check && bun run build && bun test ./tooling/mcp"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^4.0.122",
+    "@ai-sdk/openai-compatible": "^3.0.94",
     "@hookform/resolvers": "^5.2.2",
     "@lovable.dev/cloud-auth-js": "^1.3.0",
     "@modelcontextprotocol/sdk": "^1.32.1",
@@ -57,6 +59,7 @@
     "@tanstack/react-router": "1.170.41",
     "@tanstack/react-start": "1.168.60",
     "@tanstack/router-plugin": "1.168.42",
+    "ai": "^7.0.181",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

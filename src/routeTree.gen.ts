@@ -20,6 +20,8 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as AuthenticatedArchitectureReviewRouteImport } from './routes/_authenticated/architecture-review'
+import { Route as ApiArchitectureReviewRouteImport } from './routes/api/architecture-review'
 import { Route as ArtifactNameRouteImport } from './routes/artifact.$name'
 import { Route as CollectionsIndexRouteImport } from './routes/collections/index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections/$slug'
@@ -78,6 +80,17 @@ const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
   path: '/account',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedArchitectureReviewRoute =
+  AuthenticatedArchitectureReviewRouteImport.update({
+    id: '/architecture-review',
+    path: '/architecture-review',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiArchitectureReviewRoute = ApiArchitectureReviewRouteImport.update({
+  id: '/api/architecture-review',
+  path: '/api/architecture-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ArtifactNameRoute = ArtifactNameRouteImport.update({
   id: '/artifact/$name',
   path: '/artifact/$name',
@@ -105,6 +118,8 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/architecture-review': typeof AuthenticatedArchitectureReviewRoute
+  '/api/architecture-review': typeof ApiArchitectureReviewRoute
   '/artifact/$name': typeof ArtifactNameRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/collections/': typeof CollectionsIndexRoute
@@ -120,6 +135,8 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/account': typeof AuthenticatedAccountRoute
+  '/architecture-review': typeof AuthenticatedArchitectureReviewRoute
+  '/api/architecture-review': typeof ApiArchitectureReviewRoute
   '/artifact/$name': typeof ArtifactNameRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/collections': typeof CollectionsIndexRoute
@@ -137,6 +154,8 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/_authenticated/architecture-review': typeof AuthenticatedArchitectureReviewRoute
+  '/api/architecture-review': typeof ApiArchitectureReviewRoute
   '/artifact/$name': typeof ArtifactNameRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/collections/': typeof CollectionsIndexRoute
@@ -154,6 +173,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sitemap.xml'
     | '/account'
+    | '/architecture-review'
+    | '/api/architecture-review'
     | '/artifact/$name'
     | '/collections/$slug'
     | '/collections/'
@@ -169,6 +190,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sitemap.xml'
     | '/account'
+    | '/architecture-review'
+    | '/api/architecture-review'
     | '/artifact/$name'
     | '/collections/$slug'
     | '/collections'
@@ -185,6 +208,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/sitemap.xml'
     | '/_authenticated/account'
+    | '/_authenticated/architecture-review'
+    | '/api/architecture-review'
     | '/artifact/$name'
     | '/collections/$slug'
     | '/collections/'
@@ -201,6 +226,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiArchitectureReviewRoute: typeof ApiArchitectureReviewRoute
   ArtifactNameRoute: typeof ArtifactNameRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
@@ -285,6 +311,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAccountRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/architecture-review': {
+      id: '/_authenticated/architecture-review'
+      path: '/architecture-review'
+      fullPath: '/architecture-review'
+      preLoaderRoute: typeof AuthenticatedArchitectureReviewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/architecture-review': {
+      id: '/api/architecture-review'
+      path: '/api/architecture-review'
+      fullPath: '/api/architecture-review'
+      preLoaderRoute: typeof ApiArchitectureReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/artifact/$name': {
       id: '/artifact/$name'
       path: '/artifact/$name'
@@ -311,10 +351,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+  AuthenticatedArchitectureReviewRoute: typeof AuthenticatedArchitectureReviewRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+  AuthenticatedArchitectureReviewRoute: AuthenticatedArchitectureReviewRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -331,6 +373,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiArchitectureReviewRoute: ApiArchitectureReviewRoute,
   ArtifactNameRoute: ArtifactNameRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,

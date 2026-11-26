@@ -62,3 +62,9 @@ Exact attribution, overlapping-file decisions and executed checks are in `docs/p
 - [x] Remove detailed artifact metadata (provenance, dependencies, validation and release records) from public pages and browser data; retain public names and summaries. Access fails closed; sign-in is not payment.
 - [ ] Enable verified paid-account retrieval once a real billing/entitlement authority is connected; blocked by absent billing, not replaced with a fake paid flag.
 - [x] Verify desktop/mobile real downloads, exact licence/source bytes, and anonymous/free-account metadata exclusion; save receipt and commit without publication. Focused tests 30/30; MCP 35/36 (compiled-browser output unavailable), automatic preview build OK.
+
+## 26 November 2026 — HTC Hub architecture assessment
+- [x] Add a signed-in proposed-change review with streamed AI Gateway assessment, suggested existing-functionality searches and extension recommendation.
+- [x] Keep the canonical System Architect procedure and HTC Hub spine server-side; label supplied evidence as unverified and never imply repository inspection.
+- [x] Test authentication, bounds, partial streaming, cancellation and durable gateway pause behavior; verify a real signed-in review on desktop/mobile. 41 affected tests passed; actual model roundtrip completed.
+- [x] Record evidence and commit without deployment; preserve paid-only metadata and MCP custody.
