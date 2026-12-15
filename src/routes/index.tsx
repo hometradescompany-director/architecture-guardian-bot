@@ -73,6 +73,17 @@ function Landing() {
               </Link>
             </div>
             <div className="mt-8"><EvaluationKitDownload compact /></div>
+            <a
+              href="https://github.com/hometradescompany-director/open-skills-library"
+              aria-labelledby="open-skills-library-title"
+              aria-describedby="open-skills-library-description"
+              className="mt-6 block rounded-xl border border-border bg-card p-5 hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              <span id="open-skills-library-title" className="text-base font-semibold text-primary">Open Skills Library</span>
+              <p id="open-skills-library-description" className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Free foundational agent skills — source, licence and installation instructions.
+              </p>
+            </a>
           </div>
           <dl className="grid grid-cols-2 gap-px self-end overflow-hidden rounded-xl border border-border bg-border font-mono text-xs">
             {[
