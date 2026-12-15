@@ -30,7 +30,7 @@ Verified in this pass by reading the installed workspace copies:
 | --- | --- | --- | --- |
 | `spatial-interface` | `4b24ff50…a776eb9123` | `4b24ff50…a776eb9123` | Byte-identical |
 | `dependency-triage` | `33036c65…1828b2d6` | `71e730bb…ab036017d` | Identical except three platform-added frontmatter lines (`metadata`, added-by Jarrod Cobb, added-at 2026-12-15) |
-| `atlas-hardening` | `290bace2…0818aa81` (SKILL.md) | `e5a5fe95…a5fda5a5` | Workspace copy is the single-file portability form: platform metadata, an added author line, three reference links reworded to "appendix below", references inlined. Appendix text was not compared line by line with the reference files |
+| `atlas-hardening` | `290bace2…0818aa81` (SKILL.md) | `e5a5fe95a7c9b3b9ac733e128cfe9209c0785ea0066556d1cdfc18c73abda5a5` | Workspace copy is the single-file portability form: platform metadata, an added author line, three reference links reworded to "appendix below", references inlined. Appendix text was not compared line by line with the reference files |
 | `system-architect` | none supplied | `b3707ce6…e5ec722013` | See drift below |
 
 Supplied reference files stored byte-for-byte in `atlas-hardening/references/`:
