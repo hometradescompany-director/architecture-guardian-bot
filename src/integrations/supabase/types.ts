@@ -22,6 +22,7 @@ export type Database = {
           safe_message: string
           status_code: number
         }
+        ComputedFields: never
         Insert: {
           blocked_at?: string
           id: string
