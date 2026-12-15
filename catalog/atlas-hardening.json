@@ -1,0 +1,70 @@
+{
+  "name": "atlas-hardening",
+  "displayName": "Atlas Hardening",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "Lovable Atlas workspace skills",
+    "projectId": "s9zBIndvr92RAZzRVK9P",
+    "snapshotOrCommit": "1797362799650517",
+    "paths": [
+      "workspace skill atlas-hardening/SKILL.md (inlined portability representation)",
+      "owner-supplied source snapshot: SKILL.md sha256:290bace2be722261ff93dc9165bb6a4869192ac465c02120a45f15ee0818aa81",
+      "references/dependency-triage.md sha256:7ba639640102229035c00812f71b66e489c93604f34558e487f774fb8acaddf3",
+      "references/lifecycle.md sha256:8da0692b9657a1ac5fa5493d172df4cc719085491d04d08222e93d976d3c6316",
+      "references/receipt.md sha256:79b490344f46eff4f7e73587a50b854c726bc6132297d64483a7639f823542be"
+    ],
+    "harvestedAt": "2026-12-15",
+    "evidenceStatus": "owner-supplied-source-text; workspace-copy-read-back",
+    "note": "Author: Jarrod Cobb, Endless Technologies (owner-stated; also in platform-added workspace metadata). Workspace id and create receipt 1797362799650517 are owner-reported, not independently verified. Verified in this pass: the installed workspace copy is a single-file representation that adds an author line, replaces the three reference links with 'appendix below' wording and inlines the references; the Foundry copy restores the original reference-file layout from the supplied snapshot. Appendix-to-reference equality was not compared line by line. Harvest date is UTC; the owner's local date was 16 Dec 2026."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "inaccessible",
+      "note": "The workspace copy states 'native account skill, imported into Atlas workspace'. That account-level original was not readable from this project."
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [
+    "Read access to the named Git repository, its history and its issue",
+    {
+      "kind": "skill",
+      "name": "dependency-triage",
+      "standing": "embedded-reference-copy"
+    },
+    {
+      "kind": "skill",
+      "name": "breathalyzer",
+      "standing": "named-in-source; relationship to the catalog artifact not established"
+    }
+  ],
+  "tests": {
+    "status": "structure-and-fixture-shape-checked; no behavioural, model or field test run",
+    "lastVerified": "2026-12-15",
+    "fixture": "tooling/validation/fixtures/atlas-hardening.json",
+    "receipt": "docs/provenance/receipts/2026-12-15-workspace-skill-catalog-reconciliation.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "known",
+    "note": "One activation observed: installed as a workspace skill in the Lovable Atlas workspace (read 2026-12-15). No survey of other target projects has been performed (not_searched)."
+  },
+  "transformationNotes": "Registration of an existing workspace skill, not a release or distribution approval. Supplied SKILL.md preserved byte-for-byte as the leading part of the file and the three reference files preserved byte-for-byte. One trailing section, 'Foundry structural additions (derived, not source)', adds a synthetic worked example, pressure test and stop conditions required by Foundry conventions; it is not observed execution evidence. references/dependency-triage.md is the source's own embedded copy and is kept as supplied rather than replaced by a link. Owner described these skills as Class 2/3. No classification rubric was found in this repository (searched_no_match for 'class 2', 'class 3', 'classification rubric'), so no per-skill grade is assigned."
+}

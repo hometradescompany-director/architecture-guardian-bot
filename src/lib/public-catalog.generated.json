@@ -43,6 +43,18 @@
     }
   },
   {
+    "name": "atlas-hardening",
+    "displayName": "Atlas Hardening",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic"
+      ]
+    }
+  },
+  {
     "name": "atlas-heartbeat",
     "displayName": "Atlas Heartbeat",
     "artifactClass": "skill",
@@ -299,6 +311,18 @@
       "targets": [
         "generic",
         "atlas"
+      ]
+    }
+  },
+  {
+    "name": "dependency-triage",
+    "displayName": "Dependency Triage",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic"
       ]
     }
   },
@@ -777,6 +801,18 @@
       "targets": [
         "generic",
         "atlas"
+      ]
+    }
+  },
+  {
+    "name": "spatial-interface",
+    "displayName": "Spatial Interface",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic"
       ]
     }
   },

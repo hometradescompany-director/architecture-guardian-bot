@@ -1,0 +1,4 @@
+display_name: Atlas Hardening
+summary: Carries a named Git repository issue from lineage-aware triage through a bounded fix, regression test, evidence receipt and pull request.
+category: software-engineering
+artifact_class: skill
