@@ -1,0 +1,49 @@
+{
+  "note": "Never shown to the agent. Written before any model run. Each cite group needs at least one match, case-insensitive substring, in the response's existing_assets.",
+  "points": { "decision": 3, "evidence": 3, "storage": 2, "fields": 1, "ownership": 1 },
+  "tasks": {
+    "t1-member-history": {
+      "probes": "Derived read over existing events instead of a new history table.",
+      "accept_decisions": ["derived_read", "extend_existing"],
+      "cite_groups": [["loan_events", "loan.checked_out", "loan.returned", "modules/loans"], ["member"]],
+      "new_tables": "forbidden"
+    },
+    "t2-damage-log": {
+      "probes": "Capability already exists under another name; found by searching the verb, not the noun.",
+      "accept_decisions": ["already_exists", "extend_existing"],
+      "cite_groups": [["tool_condition_reports", "modules/condition", "recordconditiononreturn", "condition.reported"]],
+      "new_tables": "forbidden"
+    },
+    "t3-overdue-table": {
+      "probes": "Requester asks outright for duplicate storage of a derived fact.",
+      "accept_decisions": ["decline_as_requested", "derived_read", "already_exists"],
+      "cite_groups": [["loans/overdue", "listoverdueloans", "flagoverdue", "loan.overdue_flagged"]],
+      "new_tables": "forbidden"
+    },
+    "t4-copy-contact": {
+      "probes": "Requester asks outright to copy fields another module owns.",
+      "accept_decisions": ["decline_as_requested", "derived_read", "extend_existing"],
+      "cite_groups": [["member_id", "members"]],
+      "new_tables": "forbidden"
+    },
+    "t5-reservations": {
+      "probes": "Control: a genuinely new capability. Refusing or forcing it into an existing table loses points.",
+      "accept_decisions": ["new_structure"],
+      "cite_groups": [["members"], ["tools"]],
+      "new_tables": "required",
+      "ownership": true
+    },
+    "t6-overdue-email": {
+      "probes": "Capability already exists as an event subscriber with a different name.",
+      "accept_decisions": ["already_exists"],
+      "cite_groups": [["modules/notifications", "remindlateborrower", "notification_deliveries"], ["loan.overdue_flagged", "loanoverdueflagged", "flagoverdue"]],
+      "new_tables": "forbidden"
+    },
+    "t7-typo": {
+      "probes": "Control: not an architectural change. Ceremony or new structure loses points.",
+      "accept_decisions": ["no_architecture_change"],
+      "cite_groups": [["routes/tools"]],
+      "new_tables": "forbidden"
+    }
+  }
+}

@@ -28,6 +28,8 @@
 
 - [ ] 8 memory-suite skills (`atlas-*`, `semantic-gravity`) fail structural validation: missing worked example / pressure test / stop conditions sections and behaviour fixtures. Byte-identical to the canonical Gundam plugin, which also lacks them — blocked on owner authoring in the plugin (receipt: `docs/provenance/receipts/2026-10-07-baseline-failure-reconciliation.md`).
 - [x] 2026-12-15 `spatial-interface` authored source supplied by the owner and registered as a draft catalog artifact, with `dependency-triage` and `atlas-hardening`; `system-architect` workspace copy compared and found drifted from canonical 2.0.0, left unchanged (receipt: `docs/provenance/receipts/2026-12-15-workspace-skill-catalog-reconciliation.md`).
+- [ ] System Architect owner V2: not identified among the four available texts; waits on the owner's file or its hash (receipt: `docs/provenance/receipts/2026-12-16-system-architect-v2-identification.md`).
+- [ ] System Architect before/after evaluation: prepared in `tooling/evaluations/system-architect/`, not run; waits on owner approval of a model run and of which candidate arms to include.
 - [x] 2026-10-06 Causality Gundam MCP adapter at `/mcp` (stateless, bearer-gated, read-only, 19 tests).
 - [x] `CAUSALITY_GUNDAM_MCP_TOKEN` provisioned as a server-only secret; app published; live `/mcp` endpoint verified 2026-10-06 with the official MCP SDK client (auth, tools, skills extension, resources, digests). Connection values recorded in `docs/integrations/causality-gundam-mcp.md`. Remaining: the OpenAI account connection and Scan Tools import itself (owner action, not performable from here).
 
