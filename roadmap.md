@@ -36,6 +36,12 @@
 ## Shared user profiles across Atlas projects
 - [ ] Shared profiles (display name, avatar) across Atlas projects — blocked: needs a decided owning project/backend and a contract; Skills Foundry must not keep a duplicate profile copy.
 
+## 24 November 2026 — commercial surface
+
+- [x] Landing, catalog search, collections, proposed pricing, connect and account access state (receipt: `docs/provenance/receipts/2026-11-24-commercial-surface-launch-readiness.md`).
+- [x] Free System Architect evaluation kit, public-doc allowlist and premium roadmap correction (receipt: `docs/provenance/receipts/2026-11-24-evaluation-kit-and-public-boundary.md`).
+- [ ] Paid launch requires billing, entitlements, per-customer delivery, rights review and pricing.
+
 ## 24 November 2026 — replacement GitHub source reconciliation
 
 - [x] Reconcile original `skills-foundry@8d04f875697ea2140603323529ad74e379cfe856` into the Lovable-connected `architecture-guardian-bot`, based on `257ba7a67096e406aebd938b8b928a1d4baba8b7`.

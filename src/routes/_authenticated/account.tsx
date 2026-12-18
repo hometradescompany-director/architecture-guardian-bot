@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -50,6 +50,15 @@ function AccountPage() {
           <dd className="text-foreground">{new Date(user.created_at).toLocaleDateString()}</dd>
         </div>
       </dl>
+      <section className="mt-8 rounded-xl border border-border p-5 text-sm">
+        <h2 className="font-semibold text-foreground">Your access</h2>
+        <dl className="mt-3 space-y-2">
+          <div className="flex gap-4"><dt className="w-28 shrink-0 text-muted-foreground">Plan</dt><dd className="text-foreground">Free evaluation</dd></div>
+          <div className="flex gap-4"><dt className="w-28 shrink-0 text-muted-foreground">Paid access</dt><dd className="text-foreground">None — paid plans are not on sale yet</dd></div>
+          <div className="flex gap-4"><dt className="w-28 shrink-0 text-muted-foreground">Paid downloads</dt><dd className="text-foreground">Not available yet</dd></div>
+        </dl>
+        <p className="mt-3 text-xs text-muted-foreground">Signing in does not unlock paid collections. <Link to="/pricing" className="text-primary hover:underline">See what is planned</Link>.</p>
+      </section>
       <Button variant="outline" className="mt-6" onClick={() => void signOut()}>
         Sign out
       </Button>
