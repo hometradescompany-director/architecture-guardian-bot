@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { EVALUATION_KIT } from "@/lib/commerce";
 import type { ReactNode } from "react";
 import { useState } from "react";
@@ -26,8 +27,10 @@ export function CopyBlock({ label, value }: { label: string; value: string }) {
     <div className="rounded-lg border border-border bg-muted/40">
       <div className="flex items-center justify-between border-b border-border px-3 py-1.5">
         <span className="text-[11px] font-medium text-muted-foreground">{label}</span>
-        <button
+        <Button
           type="button"
+          variant="ghost"
+          size="sm"
           onClick={() => {
             void navigator.clipboard.writeText(value).then(() => {
               setCopied(true);
@@ -37,7 +40,7 @@ export function CopyBlock({ label, value }: { label: string; value: string }) {
           className="text-[11px] font-medium text-primary hover:underline"
         >
           {copied ? "Copied" : "Copy"}
-        </button>
+        </Button>
       </div>
       <pre className="overflow-x-auto px-3 py-2.5 font-mono text-xs leading-relaxed text-foreground">{value}</pre>
     </div>
@@ -57,6 +60,7 @@ export function SiteFooter() {
           <Link to="/collections" className="hover:text-foreground">Collections</Link>
           <Link to="/pricing" className="hover:text-foreground">Pricing</Link>
           <Link to="/connect" className="hover:text-foreground">Connect</Link>
+          <Link to="/licensing" className="hover:text-foreground">Licence</Link>
         </nav>
       </div>
     </footer>
@@ -75,9 +79,13 @@ export function EvaluationKitDownload({ compact = false }: { compact?: boolean }
         Download free evaluation kit
       </a>
       <p className="mt-2 text-xs text-muted-foreground">
-        {kit.displayName} {kit.version} · {kit.scope} Includes SKILL.md, references, release record and install guide.
+        {kit.displayName} {kit.version} · {kit.scope} Includes SKILL.md, references, release record, install guide and LICENSE.txt.
       </p>
+      <Link to="/connect" hash="system-architect-install" className="mt-2 inline-block text-xs font-medium text-primary underline underline-offset-4">
+        Installation walkthrough &amp; first-use example
+      </Link>
       {!compact && <p className="mt-1 break-all font-mono text-[11px] text-muted-foreground">{kit.contentHash}</p>}
+      <p className="mt-2 text-xs text-muted-foreground">Free personal and internal commercial use; no skill resale or redistribution. LICENSE.txt is included. <Link to="/licensing" className="text-primary underline underline-offset-4">Read the licence</Link> or <a href={kit.licenceUrl} download="system-architect-2.0.0-LICENSE.txt" className="text-primary underline underline-offset-4">download a separate copy</a>.</p>
     </div>
   );
 }

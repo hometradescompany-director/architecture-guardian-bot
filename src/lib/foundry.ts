@@ -1,11 +1,13 @@
+import publicCatalog from "./public-catalog.generated.json";
+
 /**
  * Build-time Foundry data layer.
  *
- * Reads the authored filesystem — `.agents/skills`, `catalog`, `targets`, `tooling`
- * — through Vite glob imports. No backend, no database, no runtime fetching.
+ * Reads an allowlisted summary projection plus reviewed public documents and
+ * target profiles. Canonical catalog/release records never enter this graph.
  *
  * The viewer is a *projection*. Nothing here is a source of truth: it renders what
- * the repository already contains.
+ * the repository already contains, without exposing paid-only detailed records.
  */
 
 export type TypedState =
@@ -61,7 +63,7 @@ export interface TargetProfile {
 }
 
 export interface Artifact {
-  entry: CatalogEntry;
+  entry: PublicCatalogEntry;
   /** Raw SKILL.md, or the tooling README, for artifacts that have one. */
   document: string | null;
   /** Description lifted from SKILL.md frontmatter, where present. */
@@ -72,10 +74,7 @@ export interface Artifact {
   openaiYaml: string | null;
 }
 
-const catalogModules = import.meta.glob<CatalogEntry>("../../catalog/*.json", {
-  eager: true,
-  import: "default",
-});
+export type PublicCatalogEntry = Pick<CatalogEntry, "name" | "displayName" | "artifactClass" | "version" | "lifecycleStatus"> & { compatibility: { targets: string[] } };
 
 // Reviewed public-document allowlist (see public-docs.ts). Every pattern names one
 // reviewed skill; there is NO wildcard over skill directories, so a newly restored or
@@ -138,9 +137,9 @@ export const targets: TargetProfile[] = Object.entries(targetModules)
   .map(([, profile]) => profile)
   .sort((a, b) => a.displayName.localeCompare(b.displayName));
 
-export const artifacts: Artifact[] = Object.entries(catalogModules)
-  .map(([path, entry]) => {
-    const name = (path.split("/").pop() ?? "").replace(/\.json$/, "");
+export const artifacts: Artifact[] = (publicCatalog as PublicCatalogEntry[])
+  .map((entry) => {
+    const name = entry.name;
     if (name === "README") return null;
 
     const skillDocPath = Object.keys(skillDocs).find(
@@ -217,20 +216,6 @@ export interface ReleaseRecord {
   generatedAt: string;
 }
 
-// Only release.json metadata (hash, target, manifest) — never released bodies.
-const releaseModules = import.meta.glob<ReleaseRecord>("../../releases/*/*/*/release.json", {
-  eager: true,
-  import: "default",
-});
-
-export const releases: ReleaseRecord[] = Object.values(releaseModules).map((r) => ({
-  name: r.name,
-  version: r.version,
-  target: r.target,
-  contentHash: r.contentHash,
-  generatedAt: r.generatedAt,
-}));
-
-export function releasesFor(name: string): ReleaseRecord[] {
-  return releases.filter((r) => r.name === name);
-}
+// Detailed release records stay outside the browser graph until a verified paid
+// entitlement authority is configured. The free evaluation kit is an explicit
+// public exception, with its own integrity record in commerce.ts and the archive.

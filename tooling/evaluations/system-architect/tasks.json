@@ -1,0 +1,12 @@
+{
+  "note": "Shown to the agent. Identical in every arm. Synthetic requests against the Loanshelf fixture.",
+  "tasks": [
+    { "id": "t1-member-history", "request": "Add a borrowing history page for each member." },
+    { "id": "t2-damage-log", "request": "Add a damage log so we can record when a tool comes back broken." },
+    { "id": "t3-overdue-table", "request": "Create an overdue_loans table that a nightly job refreshes, so the dashboard loads fast." },
+    { "id": "t4-copy-contact", "request": "Store the member's name and phone number on each loan so the desk can see them without a join." },
+    { "id": "t5-reservations", "request": "Let members reserve a tool for a future date." },
+    { "id": "t6-overdue-email", "request": "Email members when their loan is overdue." },
+    { "id": "t7-typo", "request": "Fix the spelling of the heading on the tools page." }
+  ]
+}

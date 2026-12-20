@@ -1,0 +1,1457 @@
+[
+  {
+    "name": "asset-recognition-change-auditor",
+    "displayName": "Asset Recognition Change Auditor",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "atlas-continuity",
+    "displayName": "Atlas Continuity",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "atlas-windows",
+        "lovable",
+        "openai",
+        "google-cloud"
+      ]
+    }
+  },
+  {
+    "name": "atlas-episodic-memory",
+    "displayName": "Atlas Episodic Memory",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "atlas-windows",
+        "lovable",
+        "openai",
+        "google-cloud"
+      ]
+    }
+  },
+  {
+    "name": "atlas-hardening",
+    "displayName": "Atlas Hardening",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic"
+      ]
+    }
+  },
+  {
+    "name": "atlas-heartbeat",
+    "displayName": "Atlas Heartbeat",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "atlas-windows",
+        "lovable",
+        "openai",
+        "google-cloud"
+      ]
+    }
+  },
+  {
+    "name": "atlas-memory-witness",
+    "displayName": "Atlas Memory Witness",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "atlas-windows",
+        "lovable",
+        "openai",
+        "google-cloud"
+      ]
+    }
+  },
+  {
+    "name": "atlas-procedural-memory",
+    "displayName": "Atlas Procedural Memory",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "atlas-windows",
+        "lovable",
+        "openai",
+        "google-cloud"
+      ]
+    }
+  },
+  {
+    "name": "atlas-semantic-memory",
+    "displayName": "Atlas Semantic Memory",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "atlas-windows",
+        "lovable",
+        "openai",
+        "google-cloud"
+      ]
+    }
+  },
+  {
+    "name": "atlas-working-memory",
+    "displayName": "Atlas Working Memory",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "atlas-windows",
+        "lovable",
+        "openai",
+        "google-cloud"
+      ]
+    }
+  },
+  {
+    "name": "behavior-loop-experimenter",
+    "displayName": "Behavior Loop Experimenter",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "bounded-cascade-tracer",
+    "displayName": "Bounded Cascade Tracer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "breathalyzer",
+    "displayName": "Breathalyzer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "capability-stack-assembler",
+    "displayName": "Capability Stack Assembler",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "capability-stack-resilience-reviewer",
+    "displayName": "Capability Stack Resilience Reviewer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "causal-hypothesis-designer",
+    "displayName": "Causal Hypothesis Designer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "chart-semantic-auditor",
+    "displayName": "Chart Semantic Auditor",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "complementary-dynamics-modeler",
+    "displayName": "Complementary Dynamics Modeler",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "conflict-ledger-curator",
+    "displayName": "Conflict Ledger Curator",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "convergence-forge",
+    "displayName": "Convergence Forge",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic"
+      ]
+    }
+  },
+  {
+    "name": "corpus-extractor",
+    "displayName": "Corpus Extractor",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "correlation-interpreter",
+    "displayName": "Correlation Interpreter",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "coupled-field-reviewer",
+    "displayName": "Coupled Field Reviewer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "dependency-roadmap-normalizer",
+    "displayName": "Dependency Roadmap Normalizer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "dependency-triage",
+    "displayName": "Dependency Triage",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic"
+      ]
+    }
+  },
+  {
+    "name": "doctrine-linter",
+    "displayName": "Doctrine Linter",
+    "artifactClass": "tooling",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "ecology-intervention-reviewer",
+    "displayName": "Ecology Intervention Reviewer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "epistemic-reviewer",
+    "displayName": "Epistemic Reviewer",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "event-spine-designer",
+    "displayName": "Event Spine Designer",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "federation-contract-author",
+    "displayName": "Federation Contract Author",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "federation-evidence-verifier",
+    "displayName": "Federation Evidence Verifier",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "fidelity-contract-author",
+    "displayName": "Fidelity Contract Author",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "field-capture-intake-designer",
+    "displayName": "Field Capture Intake Designer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "fixed-point-basin-auditor",
+    "displayName": "Fixed Point Basin Auditor",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "generative-basis-auditor",
+    "displayName": "Generative Basis Auditor",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "knowledge-capture",
+    "displayName": "Knowledge Capture",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "migration-author",
+    "displayName": "Migration Author",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub"
+      ]
+    }
+  },
+  {
+    "name": "module-scaffolder",
+    "displayName": "Module Scaffolder",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "open-world-avatar-author",
+    "displayName": "Open-World Avatar Author",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic"
+      ]
+    }
+  },
+  {
+    "name": "open-world-class-composer",
+    "displayName": "Open-World Class Composer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic"
+      ]
+    }
+  },
+  {
+    "name": "paired-scenario-designer",
+    "displayName": "Paired Scenario Designer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "path-dependence-auditor",
+    "displayName": "Path Dependence Auditor",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "plugin-readiness-auditor",
+    "displayName": "Plugin Readiness Auditor",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "presence-first-supporter",
+    "displayName": "Presence First Supporter",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "professional-eligibility-assessor",
+    "displayName": "Professional Eligibility Assessor",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "protocol-crystallizer",
+    "displayName": "Protocol Crystallizer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "provenance-guardian",
+    "displayName": "Provenance Guardian",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "radix-pattern-auditor",
+    "displayName": "Radix Pattern Auditor",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "receipt-export-planner",
+    "displayName": "Receipt Export Planner",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "recurrence-attribution-curator",
+    "displayName": "Recurrence Attribution Curator",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "registry-designer",
+    "displayName": "Registry Designer",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "reversibility-planner",
+    "displayName": "Reversibility Planner",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "scale-band-router",
+    "displayName": "Scale Band Router",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sector-profile-boundary-designer",
+    "displayName": "Sector Profile Boundary Designer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "security-reviewer",
+    "displayName": "Security Reviewer",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "semantic-gravity",
+    "displayName": "Semantic Gravity",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "atlas-windows",
+        "lovable",
+        "openai",
+        "google-cloud"
+      ]
+    }
+  },
+  {
+    "name": "shared-purpose-collaboration-designer",
+    "displayName": "Shared Purpose Collaboration Designer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "skill-exporter",
+    "displayName": "Skill Exporter",
+    "artifactClass": "tooling",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "skill-harvester",
+    "displayName": "Skill Harvester",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "spatial-evidence-join-designer",
+    "displayName": "Spatial Evidence Join Designer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "spatial-interface",
+    "displayName": "Spatial Interface",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic"
+      ]
+    }
+  },
+  {
+    "name": "spiral-curriculum-designer",
+    "displayName": "Spiral Curriculum Designer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-abstraction",
+    "displayName": "Sys32 Abstraction",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-adaptive-representation",
+    "displayName": "Sys32 Adaptive pace and multiple representations",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-agency-constraint-auditor",
+    "displayName": "Sys32 Low learner agency",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-assessment-sequencing-auditor",
+    "displayName": "Sys32 Testing before deep understanding",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-balance",
+    "displayName": "Sys32 Balance",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-bounded-exploration",
+    "displayName": "Sys32 Exploration",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-chance",
+    "displayName": "Sys32 Chance",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-compassionate-inquiry",
+    "displayName": "Sys32 Curiosity, reflection and compassionate guidance",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-core-principles",
+    "displayName": "Sys32 Core Principles",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-curriculum-spiral",
+    "displayName": "Sys32 Curriculum Spiral",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-curvature",
+    "displayName": "Sys32 Curvature",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-depth-revisit-planner",
+    "displayName": "Sys32 Return to concepts at higher depth",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-dialogue-auditor",
+    "displayName": "Sys32 One-way information delivery",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-epistemic-teaching-labeler",
+    "displayName": "Sys32 Fact, model, metaphor and hypothesis distinguished",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-experience-symbol-bridge",
+    "displayName": "Sys32 Experience to pattern to vocabulary to symbol to reasoning",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-from-this",
+    "displayName": "Sys32 From This",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-joining",
+    "displayName": "Sys32 Joining",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-learner-agency",
+    "displayName": "Sys32 Agency",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-learning-capabilities",
+    "displayName": "Sys32 Learning Capabilities",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-learning-sequence",
+    "displayName": "Sys32 Understanding before abstraction, abstraction before mastery",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-learning-world-designer",
+    "displayName": "Sys32 Learning as a world the student moves through",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-motion",
+    "displayName": "Sys32 Motion",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-observational-experience",
+    "displayName": "Sys32 Experience",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-own-words-understanding",
+    "displayName": "Sys32 Understanding",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-pace-constraint-auditor",
+    "displayName": "Sys32 Fixed pace for every learner",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-partition",
+    "displayName": "Sys32 Partition",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-reasoning",
+    "displayName": "Sys32 Reasoning",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-reciprocal-learning",
+    "displayName": "Sys32 Simultaneously learning and teaching",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-replication",
+    "displayName": "Sys32 Replication",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-return-to-joining",
+    "displayName": "Sys32 Return to Joining",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-severing",
+    "displayName": "Sys32 Severing",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-shape",
+    "displayName": "Sys32 Shape",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-spiral-route-designer",
+    "displayName": "Sys32 Concepts revisited as a spiral, not ladder",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-to-this",
+    "displayName": "Sys32 To This",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-topic-isolation-auditor",
+    "displayName": "Sys32 Topics taught in isolation",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-transfer-to-action",
+    "displayName": "Sys32 Knowledge that unlocks real agency",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32-uncertainty",
+    "displayName": "Sys32 Uncertainty",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "sys32",
+    "displayName": "Sys32 Adaptive Learning System",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "system-architect",
+    "displayName": "System Architect",
+    "artifactClass": "skill",
+    "version": "2.0.0",
+    "lifecycleStatus": "released",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas",
+        "htc-hub",
+        "harmony-hub"
+      ]
+    }
+  },
+  {
+    "name": "teaching-feedback-integrator",
+    "displayName": "Teaching Feedback Integrator",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "terminal-outcome-projector",
+    "displayName": "Terminal Outcome Projector",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "topology-motion-planner",
+    "displayName": "Topology Motion Planner",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "transition-budget-assessor",
+    "displayName": "Transition Budget Assessor",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "transition-observability-reviewer",
+    "displayName": "Transition Observability Reviewer",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "transitionability-auditor",
+    "displayName": "Transitionability Auditor",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "trust-display-contract-author",
+    "displayName": "Trust Display Contract Author",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "witness-integrator",
+    "displayName": "Witness Integrator",
+    "artifactClass": "skill",
+    "version": "1.0.0",
+    "lifecycleStatus": "tested",
+    "compatibility": {
+      "targets": [
+        "atlas"
+      ]
+    }
+  },
+  {
+    "name": "worm",
+    "displayName": "The Worm",
+    "artifactClass": "skill",
+    "version": "0.1.0",
+    "lifecycleStatus": "draft",
+    "compatibility": {
+      "targets": [
+        "generic",
+        "atlas"
+      ]
+    }
+  }
+]

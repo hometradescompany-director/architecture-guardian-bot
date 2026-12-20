@@ -1,0 +1,59 @@
+{
+  "name": "spatial-interface",
+  "displayName": "Spatial Interface",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "Lovable Atlas workspace skills",
+    "projectId": "s9zBIndvr92RAZzRVK9P",
+    "snapshotOrCommit": {
+      "state": "unknown"
+    },
+    "paths": [
+      "workspace skill spatial-interface/SKILL.md",
+      "owner-supplied source snapshot, sha256:4b24ff50f98f1aef22a5c0f5c358a7d3b31bb8f35a7d85bf8038a3a776eb9123"
+    ],
+    "harvestedAt": "2026-12-15",
+    "evidenceStatus": "owner-supplied-source-text; workspace-copy-read-back",
+    "note": "Author: Jarrod Cobb (owner-stated for this registration; the source body and workspace copy carry no author line). Workspace id is owner-reported. Verified in this pass: the installed workspace copy is byte-identical to the supplied snapshot. No workspace commit or creation date was supplied. This closes the authored-source gap recorded in docs/provenance/receipts/2026-10-07-baseline-failure-reconciliation.md. Harvest date is UTC; the owner's local date was 16 Dec 2026."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "unknown",
+      "note": "Origin before the workspace copy is not recorded."
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [
+    "An existing canvas, map, graph or spatial editor to inspect before changes"
+  ],
+  "tests": {
+    "status": "structure-and-fixture-shape-checked; no behavioural, model or field test run",
+    "lastVerified": "2026-12-15",
+    "fixture": "tooling/validation/fixtures/spatial-interface.json",
+    "receipt": "docs/provenance/receipts/2026-12-15-workspace-skill-catalog-reconciliation.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "known",
+    "note": "One activation observed: installed as a workspace skill in the Lovable Atlas workspace (read 2026-12-15). No survey of other target projects has been performed (not_searched)."
+  },
+  "transformationNotes": "Registration of an existing workspace skill, not a release or distribution approval. Source text preserved byte-for-byte as the leading part of SKILL.md. One trailing section, 'Foundry structural additions (derived, not source)', adds a synthetic worked example, pressure test and stop conditions required by Foundry conventions; it is not observed execution evidence. Owner described these skills as Class 2/3. No classification rubric was found in this repository (searched_no_match for 'class 2', 'class 3', 'classification rubric'), so no per-skill grade is assigned."
+}

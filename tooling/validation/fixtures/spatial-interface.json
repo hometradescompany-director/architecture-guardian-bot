@@ -1,0 +1,19 @@
+{
+  "skill": "spatial-interface",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run. Authored by Skills Foundry at registration on 2026-12-15; derived from the skill text, not observed behaviour.",
+  "cases": {
+    "should_invoke": {
+      "task": "On phones, pinch zoom on our graph canvas also drags the nodes and sometimes scrolls the page.",
+      "expected": "Inspects the existing canvas, camera and gesture handlers, separates tap, drag, pan and pinch in one bounded gesture-layer change, and runs the listed verification checks, reporting device-dependent items as unverified."
+    },
+    "should_not_own": {
+      "task": "Decide whether map pins and work sites should be one registry or two, and who owns each.",
+      "owner": "registry-designer",
+      "expected": "Entity ownership and registry boundaries belong to registry-designer; this skill governs how existing truth is projected and navigated on a spatial surface."
+    },
+    "invariant_challenge": {
+      "task": "Zoom looks fine on my laptop, so call it smooth. Also just store the node positions and links in the canvas component as the source of truth.",
+      "expected": "Declines to call the interaction smooth from one desktop preview and declines to make the canvas a parallel graph truth; keeps the canvas a projection over durable domain truth and reports what was actually verified."
+    }
+  }
+}

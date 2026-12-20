@@ -1,0 +1,57 @@
+{
+  "name": "dependency-triage",
+  "displayName": "Dependency Triage",
+  "artifactClass": "skill",
+  "version": "0.1.0",
+  "lifecycleStatus": "draft",
+  "source": {
+    "project": "Lovable Atlas workspace skills",
+    "projectId": "s9zBIndvr92RAZzRVK9P",
+    "snapshotOrCommit": "1797362796363749",
+    "paths": [
+      "workspace skill dependency-triage/SKILL.md",
+      "owner-supplied source snapshot, sha256:33036c65acd96c598e6e5c687dedb35718ebaef3ae19870c5df181a01828b2d6"
+    ],
+    "harvestedAt": "2026-12-15",
+    "evidenceStatus": "owner-supplied-source-text; workspace-copy-read-back",
+    "note": "Author: Jarrod Cobb, Endless Technologies (owner-stated; also stated in the source body and in platform-added workspace metadata). Workspace id and create receipt 1797362796363749 are owner-reported, not independently verified. Verified in this pass: the installed workspace copy equals the supplied snapshot except for three platform-added frontmatter metadata lines. Harvest date is UTC; the owner's local date was 16 Dec 2026."
+  },
+  "lineage": {
+    "predecessor": {
+      "state": "inaccessible",
+      "note": "The source body states 'native account skill, imported into Atlas workspace'. That account-level original was not readable from this project."
+    },
+    "supersedes": [],
+    "supersededBy": {
+      "state": "unknown"
+    }
+  },
+  "compatibility": {
+    "targets": [
+      "generic"
+    ],
+    "runtimeRequirements": []
+  },
+  "dependencies": [
+    "Read access to the supplied evidence and to the observable state of the affected runtime"
+  ],
+  "tests": {
+    "status": "structure-and-fixture-shape-checked; no behavioural, model or field test run",
+    "lastVerified": "2026-12-15",
+    "fixture": "tooling/validation/fixtures/dependency-triage.json",
+    "receipt": "docs/provenance/receipts/2026-12-15-workspace-skill-catalog-reconciliation.md"
+  },
+  "release": {
+    "contentHash": {
+      "state": "pending_export"
+    },
+    "generatedArtifact": {
+      "state": "pending_export"
+    }
+  },
+  "consumers": {
+    "state": "known",
+    "note": "One activation observed: installed as a workspace skill in the Lovable Atlas workspace (read 2026-12-15). No survey of other target projects has been performed (not_searched)."
+  },
+  "transformationNotes": "Registration of an existing workspace skill, not a release or distribution approval. Source text preserved byte-for-byte as the leading part of SKILL.md; platform-added frontmatter metadata is not carried (Foundry frontmatter is name and description only). One trailing section, 'Foundry structural additions (derived, not source)', adds a synthetic worked example, pressure test and stop conditions required by Foundry conventions; it is not observed execution evidence. A copy of this procedure without the author line also ships inside atlas-hardening/references as that skill's original reference layout. Owner described these skills as Class 2/3. No classification rubric was found in this repository (searched_no_match for 'class 2', 'class 3', 'classification rubric'), so no per-skill grade is assigned."
+}

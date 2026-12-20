@@ -4,22 +4,24 @@ import { COLLECTIONS } from "@/lib/commerce";
 import { EvaluationKitDownload, Eyebrow, SiteFooter, Tag } from "@/components/site/bits";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Skills Foundry — reusable engineering procedures for AI assistants" },
+      { title: "Free AI Skills & Engineering Procedures | Skills Foundry" },
       {
         name: "description",
         content:
-          "Versioned SKILL.md procedures for architecture, provenance and skill release, each with its source, tests and lifecycle on record.",
+          "Explore portable SKILL.md files and versioned engineering procedures. Download the free System Architect starter skill with step-by-step installation instructions.",
       },
-      { property: "og:title", content: "Skills Foundry — reusable engineering procedures" },
+      { property: "og:title", content: "Free AI Skills & Engineering Procedures | Skills Foundry" },
       {
         property: "og:description",
-        content: "Architecture, provenance and release procedures your AI assistant can follow, with provenance on every skill.",
+        content: "Explore portable SKILL.md files and versioned engineering procedures. Download the free System Architect starter skill with step-by-step installation instructions.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://swarm.enterprises/" }],
   }),
   component: Landing,
 });
@@ -51,9 +53,13 @@ function Landing() {
             <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
               Engineering procedures your AI assistant can actually follow.
             </h1>
+            <p className="mt-4 text-base font-medium text-foreground">Free AI skills. Built for real engineering.</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Start with the free System Architect skill. Paid plans and collections are coming.
+            </p>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
               Portable SKILL.md procedures for architecture, provenance and release — each one versioned, with its
-              source and test record on the page. Use them in the assistant you already have.
+              public summary and lifecycle on the page. Use them in the assistant you already have.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/catalog" className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
@@ -67,6 +73,17 @@ function Landing() {
               </Link>
             </div>
             <div className="mt-8"><EvaluationKitDownload compact /></div>
+            <a
+              href="https://github.com/hometradescompany-director/open-skills-library"
+              aria-labelledby="open-skills-library-title"
+              aria-describedby="open-skills-library-description"
+              className="mt-6 block rounded-xl border border-border bg-card p-5 hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              <span id="open-skills-library-title" className="text-base font-semibold text-primary">Open Skills Library</span>
+              <p id="open-skills-library-description" className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Free foundational agent skills — source, licence and installation instructions.
+              </p>
+            </a>
           </div>
           <dl className="grid grid-cols-2 gap-px self-end overflow-hidden rounded-xl border border-border bg-border font-mono text-xs">
             {[
@@ -136,7 +153,7 @@ function Landing() {
             <h2 className="font-semibold text-foreground">Available now</h2>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
               <li>Free System Architect evaluation kit (download)</li>
-              <li>Free browsing of the public catalog, provenance and test records</li>
+              <li>Free browsing of public names, summaries and lifecycle</li>
               <li>Free account sign-in</li>
               <li>A private, key-protected read-only connection for the Causality Gundam methods (invited users)</li>
             </ul>

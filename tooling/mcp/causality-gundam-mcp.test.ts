@@ -165,7 +165,7 @@ describe('content', () => {
 
 describe('client bundle', () => {
   test('no skill payload in built browser assets', () => {
-    const dir = 'dist/client';
+    const dir = '.output/public';
     if (!existsSync(dir)) throw new Error('run `bun run build` before this test');
     const markers = EXPECTED.map((n) => {
       const body = readFileSync(join(SKILLS_ROOT, n, 'SKILL.md'), 'utf8').split('---')[2]!;
@@ -173,7 +173,9 @@ describe('client bundle', () => {
     });
     const walk = (d: string): string[] =>
       readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
-    for (const f of walk(dir)) {
+    const files = walk(dir);
+    expect(files.some((file) => /\.m?js$/.test(file))).toBe(true);
+    for (const f of files) {
       const c = readFileSync(f, 'utf8');
       for (const m of markers) expect(c.includes(m)).toBe(false);
     }

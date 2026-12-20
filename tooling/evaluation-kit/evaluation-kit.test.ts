@@ -19,10 +19,14 @@ describe("System Architect evaluation kit", () => {
   test("archive is reproducible from the committed release and current canonical source", () => {
     expect(buildKit({ check: true }).ok).toBe(true);
   });
-  test("contains exactly the release, skill files and install guide — nothing extra", () => {
+  test("contains exactly the release, skill files, licence and install guide — nothing extra", () => {
     expect(entries.sort()).toEqual(
-      ["INSTALL.md", "release.json", ...SKILL_FILES.map((f) => `skill/${f}`)].map((f) => `${KIT.dir}/${f}`).sort(),
+      ["LICENSE.txt", "INSTALL.md", "release.json", ...SKILL_FILES.map((f) => `skill/${f}`)].map((f) => `${KIT.dir}/${f}`).sort(),
     );
+  });
+  test("ships the authoritative licence verbatim with a clear install reference", () => {
+    expect(readFileSync(join(root, "LICENSE.txt"))).toEqual(readFileSync("public/licenses/system-architect-2.0.0.txt"));
+    expect(readFileSync(join(root, "INSTALL.md"), "utf8")).toContain("Read LICENSE.txt before using the skill");
   });
   test("skill files are byte-identical to the canonical source", () => {
     for (const f of SKILL_FILES) expect(readFileSync(join(root, "skill", f)).equals(readFileSync(join(SRC, f)))).toBe(true);
@@ -40,10 +44,14 @@ describe("System Architect evaluation kit", () => {
     expect(md).toMatch(/not a whole paid collection/i);
   });
   test("no private Causality Gundam content is in the kit", () => {
-    const priv = readFileSync(".agents/skills/atlas-continuity/SKILL.md", "utf8").split("\n").find((l) => l.length > 60)!;
+    const priv = readFileSync(".agents/skills/atlas-continuity/SKILL.md", "utf8").split("\n").find((l) => l.length > 60);
+    if (!priv) throw new Error("Private source missing exclusion sentinel");
     for (const e of entries) expect(readFileSync(join(dir, e), "utf8").includes(priv)).toBe(false);
   });
   test("downloads folder serves only the allowlisted kit", () => {
-    expect(readdirSync("public/downloads")).toEqual([KIT.archive.split("/").pop()!]);
+    expect(readdirSync("public/downloads").sort()).toEqual([
+      "system-architect-2.0.0-generic-evaluation.tar.gz",
+      "system-architect-2.0.0-generic-evaluation-licensed.tar.gz",
+    ].sort());
   });
 });

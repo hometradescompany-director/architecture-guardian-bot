@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/account")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Your account — Skills Foundry" },
@@ -54,7 +55,7 @@ function AccountPage() {
         <dl className="mt-3 space-y-2">
           <div className="flex gap-4"><dt className="w-28 shrink-0 text-muted-foreground">Plan</dt><dd className="text-foreground">Free evaluation</dd></div>
           <div className="flex gap-4"><dt className="w-28 shrink-0 text-muted-foreground">Paid access</dt><dd className="text-foreground">None — paid plans are not on sale yet</dd></div>
-          <div className="flex gap-4"><dt className="w-28 shrink-0 text-muted-foreground">Downloads</dt><dd className="text-foreground">Not available yet</dd></div>
+          <div className="flex gap-4"><dt className="w-28 shrink-0 text-muted-foreground">Paid downloads</dt><dd className="text-foreground">Not available yet</dd></div>
         </dl>
         <p className="mt-3 text-xs text-muted-foreground">Signing in does not unlock paid collections. <Link to="/pricing" className="text-primary hover:underline">See what is planned</Link>.</p>
       </section>

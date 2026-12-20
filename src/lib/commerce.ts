@@ -42,7 +42,7 @@ export const COLLECTIONS: Collection[] = [
     ],
     rightsReview: "pending_owner_review",
     rightsNote:
-      "Authored in this Foundry from Atlas/HTC Hub doctrine. Owner sign-off on commercial terms not yet recorded.",
+      "Packaging the owner's Foundry work is authorised. Unknown third-party rights and final distribution terms still require review.",
     planned: [
       "GitHub pull-request review integration that applies these procedures automatically. Not built; no PR bot is operating.",
     ],
@@ -57,7 +57,7 @@ export const COLLECTIONS: Collection[] = [
     members: ["provenance-guardian", "witness-integrator", "epistemic-reviewer", "knowledge-capture"],
     rightsReview: "pending_owner_review",
     rightsNote:
-      "witness-integrator targets Atlas only; general applicability unverified. Owner sign-off not yet recorded.",
+      "witness-integrator targets Atlas only; general applicability is unverified. Final distribution terms remain under review.",
   },
   {
     slug: "skill-building-release",
@@ -67,7 +67,7 @@ export const COLLECTIONS: Collection[] = [
       "Turn working practice into versioned SKILL.md artifacts, check them against doctrine rules, and export per-target releases deterministically.",
     members: ["skill-harvester", "doctrine-linter", "skill-exporter"],
     rightsReview: "pending_owner_review",
-    rightsNote: "Tooling and skill authored here. Owner sign-off not yet recorded.",
+    rightsNote: "Tooling and skill authored here; packaging is authorised. Final distribution terms remain under review.",
   },
 ];
 
@@ -121,8 +121,9 @@ export const EVALUATION_KIT = {
   displayName: "System Architect",
   version: "2.0.0",
   target: "generic",
-  url: "/downloads/system-architect-2.0.0-generic-evaluation.tar.gz",
-  filename: "system-architect-2.0.0-generic-evaluation.tar.gz",
+  url: "/downloads/system-architect-2.0.0-generic-evaluation-licensed.tar.gz",
+  filename: "system-architect-2.0.0-generic-evaluation-licensed.tar.gz",
+  licenceUrl: "/licenses/system-architect-2.0.0.txt",
   contentHash: "sha256:90587c41e4af2ee9c788f95a5cad2c48b8854338e41c742bd69d538acb1f9076",
   label: "System Architect evaluation kit",
   scope: "One skill for evaluation — not a whole paid collection.",

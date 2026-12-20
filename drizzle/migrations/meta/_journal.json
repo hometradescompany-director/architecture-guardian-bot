@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795651682849,
+      "tag": "0000_architecture_review_gateway_pause",
+      "breakpoints": true
+    }
+  ]
 }

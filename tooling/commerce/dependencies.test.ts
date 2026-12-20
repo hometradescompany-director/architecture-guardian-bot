@@ -13,15 +13,17 @@ describe("dependency normalisation", () => {
   test("mixed arrays render in order; non-arrays and junk do not crash", () => {
     const out = normalizeDependencies(["a", { kind: "skill", name: "b", standing: "released" }, 7]);
     expect(out.map((d) => d.name)).toEqual(["a", "b", "unknown"]);
-    expect(out[2]!.shape).toBe("unrecognised");
+    expect(out[2]?.shape).toBe("unrecognised");
     expect(normalizeDependencies(undefined)).toEqual([]);
   });
   test("normalising never mutates canonical catalog JSON", () => {
     for (const f of readdirSync("catalog").filter((f) => f.endsWith(".json"))) {
       const raw = readFileSync(`catalog/${f}`, "utf8");
       const parsed = JSON.parse(raw);
+      const before = JSON.stringify(parsed);
       normalizeDependencies(parsed.dependencies);
-      expect(JSON.stringify(parsed, null, 2) + "\n").toBe(raw.endsWith("\n") ? raw : raw + "\n");
+      expect(JSON.stringify(parsed)).toBe(before);
+      expect(readFileSync(`catalog/${f}`, "utf8")).toBe(raw);
     }
   });
 });

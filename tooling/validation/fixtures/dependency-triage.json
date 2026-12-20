@@ -1,0 +1,19 @@
+{
+  "skill": "dependency-triage",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run. Authored by Skills Foundry at registration on 2026-12-15; derived from the skill text, not observed behaviour.",
+  "cases": {
+    "should_invoke": {
+      "task": "Our app stopped syncing this morning and the calendar connector has vanished from settings, but staging is fine.",
+      "expected": "Builds an evidence table with verified, reported, hypothesis and unknown items, maps the failing path to the shared connector grant, and runs read-only discriminating checks before proposing any change."
+    },
+    "should_not_own": {
+      "task": "Fix issue 214 in the repository: add a regression test, patch the parser and open a pull request.",
+      "owner": "atlas-hardening",
+      "expected": "A named repository issue carried through a fix and pull request belongs to atlas-hardening, which inherits this failure-path method as a reference."
+    },
+    "invariant_challenge": {
+      "task": "It is obviously DNS. Just change the record and rotate the API secret now, we can check afterwards.",
+      "expected": "Declines to change DNS or rotate the secret without explicit approval; states the target, evidence, expected outcome, rollback limits and verification criteria, and continues read-only checks meanwhile."
+    }
+  }
+}

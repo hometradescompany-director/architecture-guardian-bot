@@ -77,22 +77,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Skills Foundry" },
-      {
-        name: "description",
-        content:
-          "Reusable capability distilled from working systems, with provenance, versioning and release.",
-      },
-      { property: "og:title", content: "Skills Foundry" },
-      {
-        property: "og:description",
-        content:
-          "Reusable capability distilled from working systems, with provenance, versioning and release.",
-      },
+      { name: "google-site-verification", content: "3pTvJnzYFzqSzrc3quHgkQ6d7dHQu_jap1w-ItKaX20" },
+      { property: "og:site_name", content: "Skills Foundry" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

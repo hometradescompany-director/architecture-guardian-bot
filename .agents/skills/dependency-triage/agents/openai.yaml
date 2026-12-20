@@ -1,0 +1,4 @@
+display_name: Dependency Triage
+summary: Diagnoses app failures across configuration, integrations, routing and dependent services from evidence, with an approval gate before changes.
+category: diagnostics
+artifact_class: skill

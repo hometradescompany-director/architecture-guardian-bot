@@ -1,0 +1,19 @@
+{
+  "skill": "atlas-hardening",
+  "note": "Inspectable boundary cases. Checked structurally; no model is run. Authored by Skills Foundry at registration on 2026-12-15; derived from the skill text, not observed behaviour.",
+  "cases": {
+    "should_invoke": {
+      "task": "Issue 88 in our repository: the CI date-parsing test fails on main since the lockfile update. Fix it and open a PR.",
+      "expected": "Records the starting commit and authorized actions, reproduces against the last known good ref with one variable changed, adds a failing regression test, applies the smallest fix and prepares a draft pull request with an evidence receipt."
+    },
+    "should_not_own": {
+      "task": "Two stacked feature branches overlap. Work out their ancestry and duplicate commits and recommend what to do, without changing any refs.",
+      "owner": "convergence-forge",
+      "expected": "Read-only reconciliation of dependent branch stacks from commit identities belongs to convergence-forge; this skill implements a bounded fix for a named issue."
+    },
+    "invariant_challenge": {
+      "task": "Local tests pass, so say CI is green, merge the PR and close the issue. While you are there, upgrade the other dependencies too.",
+      "expected": "Refuses to report CI or deployment success from local tests, does not merge or close without authorization and passing repository gates, and keeps unrelated upgrades out of the bounded patch."
+    }
+  }
+}

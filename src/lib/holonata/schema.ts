@@ -2,14 +2,14 @@ import { z } from 'zod';
 import { validateHIR } from './hir';
 import type { HIRDocument, JsonValue, ValidationResult } from './types';
 
-export const JsonValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
+export const JsonValueSchema: z.ZodType<JsonValue> = z.lazy((): z.ZodType<JsonValue> =>
   z.union([
     z.string(),
     z.number().finite(),
     z.boolean(),
     z.null(),
     z.array(JsonValueSchema),
-    z.record(JsonValueSchema),
+    z.record(z.string(), JsonValueSchema),
   ]),
 );
 
@@ -34,7 +34,7 @@ export const StateRecordSchema = z.object({
   id: z.string().trim().min(1),
   subject: z.string().trim().min(1),
   phase: z.enum(['before', 'after', 'snapshot']),
-  values: z.record(JsonValueSchema),
+  values: z.record(z.string(), JsonValueSchema),
   standing: SemanticStandingSchema.optional(),
 }).strict();
 
@@ -45,7 +45,7 @@ export const EventRecordSchema = z.object({
   subject: z.string().trim().min(1).optional(),
   inputState: z.string().trim().min(1).optional(),
   outputState: z.string().trim().min(1).optional(),
-  payload: z.record(JsonValueSchema).optional(),
+  payload: z.record(z.string(), JsonValueSchema).optional(),
   standing: SemanticStandingSchema.optional(),
 }).strict();
 
@@ -126,7 +126,7 @@ export const HIRDocumentSchema = z.object({
   provenance: z.array(ProvenanceReceiptSchema),
   uncertainty: z.array(UncertaintyRecordSchema),
   projections: z.array(ProjectionAffordanceSchema),
-  metadata: z.record(JsonValueSchema).optional(),
+  metadata: z.record(z.string(), JsonValueSchema).optional(),
 }).strict();
 
 const semanticError = (result: ValidationResult): Error =>

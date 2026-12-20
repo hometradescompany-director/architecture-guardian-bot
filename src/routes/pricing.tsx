@@ -3,6 +3,7 @@ import { PLANS, BYO_MODEL_NOTE, EVALUATION_KIT } from "@/lib/commerce";
 import { Eyebrow, SiteFooter, Tag } from "@/components/site/bits";
 
 export const Route = createFileRoute("/pricing")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Pricing (proposed) — Skills Foundry" },
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/pricing")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://swarm.enterprises/pricing" }],
   }),
   component: Pricing,
 });

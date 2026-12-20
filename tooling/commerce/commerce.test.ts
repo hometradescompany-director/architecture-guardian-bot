@@ -4,6 +4,8 @@ import {
   COLLECTIONS, PLANS, PREMIUM_ROADMAP, PRIVATE_ARTIFACT_PREFIXES, EVALUATION_KIT, isPurchasable,
 } from "../../src/lib/commerce";
 
+function requireValue<T>(value: T | undefined): T { if (value === undefined) throw new Error("Missing expected catalog value"); return value; }
+
 const catalog = (n: string) => JSON.parse(readFileSync(`catalog/${n}.json`, "utf8"));
 
 describe("commercial presentation boundary", () => {
@@ -14,8 +16,8 @@ describe("commercial presentation boundary", () => {
     }
   });
   test("a collection without cleared rights is never purchasable, even for an available plan", () => {
-    const plan = { ...PLANS[2]!, status: "available" as const };
-    const pending = { ...COLLECTIONS[0]!, rightsReview: "pending_owner_review" as const };
+    const plan = { ...requireValue(PLANS[2]), status: "available" as const };
+    const pending = { ...requireValue(COLLECTIONS[0]), rightsReview: "pending_owner_review" as const };
     expect(isPurchasable(plan, pending)).toBe(false);
   });
   test("every priced or unpriced paid plan is presented as unavailable", () => {
@@ -30,7 +32,7 @@ describe("commercial presentation boundary", () => {
       expect(PRIVATE_ARTIFACT_PREFIXES.some((p) => m.startsWith(p))).toBe(false);
   });
   test("Causality Gundam is on the premium roadmap, gated, and its drafts are not promoted", () => {
-    const g = PREMIUM_ROADMAP.find((s) => s.slug === "causality-gundam")!;
+    const g = requireValue(PREMIUM_ROADMAP.find((s) => s.slug === "causality-gundam"));
     expect(g.members.length).toBe(8);
     expect(g.status).toBe("planned");
     for (const m of g.members) expect(catalog(m).lifecycleStatus).toBe("draft");

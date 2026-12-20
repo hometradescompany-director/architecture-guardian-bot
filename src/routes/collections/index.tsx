@@ -4,6 +4,7 @@ import { artifactByName } from "@/lib/foundry";
 import { Eyebrow, SiteFooter, Tag } from "@/components/site/bits";
 
 export const Route = createFileRoute("/collections/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Collections — Skills Foundry" },
@@ -13,6 +14,7 @@ export const Route = createFileRoute("/collections/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://swarm.enterprises/collections" }],
   }),
   component: CollectionsIndex,
 });
@@ -24,8 +26,8 @@ function CollectionsIndex() {
         <Eyebrow>Collections</Eyebrow>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight text-foreground">Bundles drawn from the catalog</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Each collection points at existing catalog entries — nothing is copied. Commercial rights for every collection
-          are still pending owner review, so none is for sale yet.
+          Explore the skills in each collection, with their versions and recorded provenance.
+          The free System Architect evaluation is available now; paid collections are coming.
         </p>
         <ul className="mt-10 space-y-4">
           {COLLECTIONS.map((c) => (

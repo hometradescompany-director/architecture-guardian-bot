@@ -1,23 +1,22 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
+import { createFileRoute, Link, useNavigate, type SearchSchemaInput } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
-import { artifacts, targets, describeMaybe } from "@/lib/foundry";
+import { artifacts, targets } from "@/lib/foundry";
 
 export const Route = createFileRoute("/catalog")({
-  validateSearch: zodValidator(
-    z.object({
-      q: fallback(z.string(), "").default(""),
-      f: fallback(z.string(), "all").default("all"),
-    }),
-  ),
+  staticData: { sitemap: true },
+  validateSearch: (search: SearchSchemaInput & { q?: unknown; f?: unknown }) => z.object({
+    q: z.string().catch("").default(""),
+    f: z.string().catch("all").default("all"),
+  }).parse(search),
   head: () => ({
     meta: [
       { title: "Skill catalog — Skills Foundry" },
       {
         name: "description",
         content:
-          "Search every Foundry skill and tool, with source provenance, compatibility, test state and release lineage.",
+          "Search reusable Foundry skills and tools by name, purpose, target and lifecycle. Detailed records are reserved for paid accounts.",
       },
       { property: "og:title", content: "Skill catalog — Skills Foundry" },
       {
@@ -28,6 +27,7 @@ export const Route = createFileRoute("/catalog")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://swarm.enterprises/catalog" }],
   }),
   component: FoundryIndex,
 });
@@ -87,7 +87,7 @@ function FoundryIndex() {
   const visible = useMemo(() => {
     return artifacts.filter(({ entry, description }) => {
       if (query) {
-        const hay = [entry.name, entry.displayName, description, entry.transformationNotes, entry.source.project, ...entry.compatibility.targets]
+        const hay = [entry.name, entry.displayName, description, ...entry.compatibility.targets]
           .join(" ")
           .toLowerCase();
         if (!hay.includes(query)) return false;
@@ -133,8 +133,8 @@ function FoundryIndex() {
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             Source system → evidence → harvested competency → authored skill →
             validation → versioned release → target activation. Every artifact below
-            carries where it came from, what it depends on, and what has actually been
-            verified.
+            has a public name, summary and lifecycle. Detailed records are reserved
+            for paid accounts.
           </p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs text-muted-foreground">
             <span>
@@ -161,7 +161,7 @@ function FoundryIndex() {
             type="search"
             value={q}
             onChange={(e) => navigate({ search: (prev) => ({ ...prev, q: e.target.value }), replace: true })}
-            placeholder="Search by name, purpose, source or target…"
+            placeholder="Search by name, purpose or target…"
             className="w-full rounded-lg border border-input bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </label>
@@ -170,9 +170,12 @@ function FoundryIndex() {
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {FILTERS.map((f) => (
-            <button
+            <Button
               key={f.id}
               type="button"
+              variant="outline"
+              size="sm"
+              aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                 filter === f.id
@@ -181,7 +184,7 @@ function FoundryIndex() {
               }`}
             >
               {f.label}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -194,7 +197,6 @@ function FoundryIndex() {
         ) : (
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
             {visible.map(({ entry, description }) => {
-              const consumers = describeMaybe(entry.consumers);
               return (
                 <li key={entry.name}>
                   <Link
@@ -214,33 +216,16 @@ function FoundryIndex() {
                       {entry.name}
                     </p>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      {description || entry.transformationNotes}
+                      {description || "Catalog artifact; public summary not yet available."}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       <Pill tone="muted">v{entry.version}</Pill>
                       <Pill tone="muted">{entry.lifecycleStatus}</Pill>
-                      <Pill tone="muted">from {entry.source.project}</Pill>
-                      {entry.dependencies.length > 0 && (
-                        <Pill tone="warn">
-                          {entry.dependencies.length} dependency
-                          {entry.dependencies.length > 1 ? "ies" : ""}
-                        </Pill>
-                      )}
                     </div>
                     <dl className="mt-4 space-y-1 border-t border-border pt-3 text-[11px] text-muted-foreground">
                       <div className="flex gap-2">
                         <dt className="w-24 shrink-0 font-medium">Targets</dt>
                         <dd>{entry.compatibility.targets.join(", ")}</dd>
-                      </div>
-                      <div className="flex gap-2">
-                        <dt className="w-24 shrink-0 font-medium">Tests</dt>
-                        <dd>{entry.tests.status}</dd>
-                      </div>
-                      <div className="flex gap-2">
-                        <dt className="w-24 shrink-0 font-medium">Consumers</dt>
-                        <dd className={consumers.typed ? "italic" : ""}>
-                          {consumers.text}
-                        </dd>
                       </div>
                     </dl>
                   </Link>

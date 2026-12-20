@@ -6,6 +6,7 @@ const NAV = [
   { to: "/collections", label: "Collections" },
   { to: "/pricing", label: "Pricing" },
   { to: "/connect", label: "Connect" },
+  { to: "/architecture-review", label: "Review a change" },
 ] as const;
 
 /** Site navigation plus account state. Signing in grants no paid access. */
